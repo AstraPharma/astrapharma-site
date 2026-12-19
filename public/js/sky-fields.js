@@ -19,11 +19,11 @@ const MIN_PHOTO_PX = 26; // below this a frame is drawn as a marker
 const MIN_HIT_PX = 15; // pointer target floor for tiny frames
 const MAX_SANE_PX = 40000; // guards against projection blow-ups at the edge
 
-// Brand gold, matched to the CSS token. Kept literal because canvas cannot
-// read custom properties.
-const ACCENT = '#d9b26a';
-const ACCENT_DIM = '#d9b26aa6';
-const ACCENT_FILL = '#d9b26a2b';
+// The champagne accent, matched to the --gilt token. Kept literal because a
+// canvas cannot read a custom property.
+const ACCENT = '#c9b48a';
+const ACCENT_DIM = '#c9b48ab8';
+const ACCENT_FILL = '#c9b48a2e';
 
 export function createFieldsLayer({ canvas, container, aladin }) {
   const ctx = canvas.getContext('2d');

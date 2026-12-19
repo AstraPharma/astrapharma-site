@@ -1,9 +1,10 @@
 /* ---------------------------------------------------------------
-   Page chrome: the navigation, the footer and the scroll reveals.
+   Page chrome: the masthead, its menu for narrow screens, and the
+   footer.
 
    Every page carries <header data-nav></header> and
    <footer data-footer></footer>; this fills them in. To add a page to
-   the site, add one entry to PAGES below — nothing else needs editing.
+   the site, add one entry to PAGES below and nothing else.
    --------------------------------------------------------------- */
 
 /* Site root, worked out from this file's own URL, so the links are
@@ -36,115 +37,130 @@ const isActive = (href, path) => {
   return path.endsWith('/' + page);
 };
 
-function navHtml() {
+const pageLink = (page, path, cls) =>
+  `<a class="${cls}" href="${ROOT}${page.href}"${
+    isActive(page.href, path) ? ' aria-current="page"' : ''
+  }>${page.label}</a>`;
+
+const outLink = (key, label) =>
+  `<a href="${LINKS[key]}" target="_blank" rel="noopener">${label}</a>`;
+
+/* --- Markup --------------------------------------------------------- */
+
+function mastheadHtml() {
   const path = window.location.pathname;
+  // The mark sits between the pages, so they are split either side of it.
+  const half = Math.ceil(PAGES.length / 2);
+  const start = PAGES.slice(0, half).map((p) => pageLink(p, path, 'nav__link')).join('');
+  const end = PAGES.slice(half).map((p) => pageLink(p, path, 'nav__link')).join('');
 
-  const links = PAGES.map(
-    (p) =>
-      `<a class="nav__link" href="${ROOT}${p.href}"${
-        isActive(p.href, path) ? ' aria-current="page"' : ''
-      }>${p.label}</a>`,
-  ).join('');
+  const socials = [
+    ['youtube', 'YouTube'],
+    ['instagram', 'Instagram'],
+  ]
+    .map(
+      ([key, label]) =>
+        `<a class="nav__social" href="${LINKS[key]}" target="_blank" rel="noopener"
+            aria-label="${label}" title="${label}">${ICONS[key]}</a>`,
+    )
+    .join('');
 
-  // YouTube and Instagram use their own marks. AstroBin is where the
-  // AstraPharma profile lives, so it is represented by the AstraPharma mark
-  // itself rather than an invented icon.
-  const socials =
-    [
-      ['youtube', 'YouTube'],
-      ['instagram', 'Instagram'],
-    ]
-      .map(
-        ([key, label]) =>
-          `<a class="nav__social" href="${LINKS[key]}" target="_blank" rel="noopener"
-              aria-label="${label}" title="${label}">${ICONS[key]}</a>`,
-      )
-      .join('') +
-    `<a class="nav__social nav__social--brand" href="${LINKS.astrobin}" target="_blank"
-        rel="noopener" aria-label="AstraPharma on AstroBin" title="AstraPharma on AstroBin">
-        <span class="brand-mark" aria-hidden="true"></span>
-      </a>`;
-
-  return `<nav class="nav">
+  return `<nav class="nav" aria-label="Site">
+      <div class="nav__side">${start}</div>
       <a class="nav__brand" href="${ROOT}index.html" aria-label="AstraPharma, home">
         <span class="brand-mark" aria-hidden="true"></span>
-        <span>
-          <span class="nav__wordmark">AstraPharma</span>
-          <span class="nav__person">Ali Alobaidly</span>
-        </span>
+        <span class="nav__wordmark">AstraPharma</span>
       </a>
-      <div class="nav__links">${links}</div>
-      <div class="nav__socials">${socials}</div>
-    </nav>`;
-}
-
-function footerHtml() {
-  const pages = PAGES.map(
-    (p) => `<li><a href="${ROOT}${p.href}">${p.label}</a></li>`,
-  ).join('');
-
-  return `<div class="footer__inner">
-      <div>
-        <span class="brand-lockup footer__lockup" aria-label="AstraPharma"></span>
-        <p class="footer__tag">
-          Deep sky photography from the Kuwaiti desert, and an atlas of exactly where
-          each frame was taken.
-        </p>
+      <div class="nav__side nav__side--end">
+        ${end}
+        <span class="nav__divider" aria-hidden="true"></span>
+        <span class="nav__socials">${socials}</span>
       </div>
-      <div class="footer__cols">
-        <div>
-          <div class="footer__h">Explore</div>
-          <ul class="footer__list">${pages}</ul>
-        </div>
-        <div>
-          <div class="footer__h">Elsewhere</div>
-          <ul class="footer__list">
-            <li><a href="${LINKS.youtube}" target="_blank" rel="noopener">YouTube</a></li>
-            <li><a href="${LINKS.instagram}" target="_blank" rel="noopener">Instagram</a></li>
-            <li><a href="${LINKS.astrobin}" target="_blank" rel="noopener">AstroBin</a></li>
-          </ul>
-        </div>
+      <button class="nav__menu" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="nav__menu-label">Menu</span>
+        <span class="nav__menu-icon" aria-hidden="true"></span>
+      </button>
+    </nav>
+    <div class="menu" id="site-menu">
+      <nav class="menu__links" aria-label="Site">
+        ${PAGES.map((p) => pageLink(p, path, '')).join('')}
+      </nav>
+      <div class="menu__foot">
+        ${outLink('youtube', 'YouTube')}
+        ${outLink('instagram', 'Instagram')}
+        ${outLink('astrobin', 'AstroBin')}
       </div>
-    </div>
-    <div class="footer__base">
-      <span>© <span data-year></span> Ali Alobaidly · AstraPharma</span>
-      <span>Images all rights reserved</span>
-      <span class="footer__credit">
-        Sky map ESA/Gaia/DPAC, reprojected ·
-        <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/" target="_blank" rel="noopener">CC BY-SA 3.0 IGO</a>
-      </span>
     </div>`;
 }
 
-/** Fades elements in as they scroll into view. Opt in with data-reveal. */
-export function watchReveals(root = document) {
-  const targets = root.querySelectorAll('[data-reveal]:not(.is-in)');
-  if (!targets.length) return;
+function footerHtml() {
+  const pages = PAGES.map((p) => `<a href="${ROOT}${p.href}">${p.label}</a>`).join('');
 
-  if (!('IntersectionObserver' in window)) {
-    for (const el of targets) el.classList.add('is-in');
-    return;
-  }
+  return `<div class="wrap">
+      <div class="footer__top">
+        <a href="${ROOT}index.html" aria-label="AstraPharma, home">
+          <span class="brand-lockup footer__lockup" aria-hidden="true"></span>
+        </a>
+        <p class="footer__line">
+          Deep sky photography from the Kuwaiti desert, and an atlas of exactly
+          where in the sky each frame was taken.
+        </p>
+        <nav class="footer__nav" aria-label="Pages">${pages}</nav>
+        <nav class="footer__nav footer__nav--quiet" aria-label="Elsewhere">
+          ${outLink('youtube', 'YouTube')}
+          ${outLink('instagram', 'Instagram')}
+          ${outLink('astrobin', 'AstroBin')}
+        </nav>
+      </div>
+      <div class="footer__base">
+        <p class="footer__colophon">
+          Set in Bodoni Moda and Jost, both served from this domain. Photographs are
+          numbered in the order they entered the collection, and every figure shown,
+          from the integration time down to the pixel scale, comes from the
+          acquisition records filed with each image on AstroBin. The sky behind the
+          atlas is Axel Mellinger’s all sky panorama, served by the Strasbourg
+          astronomical data centre. When Strasbourg cannot be reached, a map built
+          here from the Gaia DR2 colour sky published by ESA stands in, under
+          <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/" target="_blank" rel="noopener">CC BY-SA 3.0 IGO</a>.
+        </p>
+        <p class="footer__copy">© <span data-year></span> Ali Alobaidly. All rights reserved.</p>
+      </div>
+    </div>`;
+}
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        // Stagger siblings slightly so a grid arrives as a wave, not a slab.
-        const delay = Number(entry.target.dataset.revealDelay ?? 0);
-        setTimeout(() => entry.target.classList.add('is-in'), delay);
-        observer.unobserve(entry.target);
-      }
-    },
-    { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
-  );
+/* --- Behaviour ------------------------------------------------------ */
 
-  for (const el of targets) observer.observe(el);
+function wireMenu(header) {
+  const button = header.querySelector('.nav__menu');
+  const menu = header.querySelector('.menu');
+  const label = header.querySelector('.nav__menu-label');
+  if (!button || !menu) return;
+
+  const set = (open) => {
+    menu.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? 'Close' : 'Menu';
+    document.body.classList.toggle('menu-open', open);
+  };
+
+  button.addEventListener('click', () => set(!menu.classList.contains('is-open')));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.classList.contains('is-open')) set(false);
+  });
+  // Widening the window past the menu's breakpoint brings the pages back
+  // into the masthead, so a menu left open would cover them.
+  window.matchMedia('(min-width: 961px)').addEventListener('change', (event) => {
+    if (event.matches) set(false);
+  });
 }
 
 export function mountChrome() {
   const header = document.querySelector('[data-nav]');
-  if (header) header.innerHTML = navHtml();
+  if (header) {
+    header.className = 'masthead';
+    header.innerHTML = mastheadHtml();
+    wireMenu(header);
+  }
 
   const footer = document.querySelector('[data-footer]');
   if (footer) {
@@ -155,8 +171,6 @@ export function mountChrome() {
   for (const el of document.querySelectorAll('[data-year]')) {
     el.textContent = String(new Date().getFullYear());
   }
-
-  watchReveals();
 }
 
 mountChrome();

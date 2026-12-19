@@ -11,11 +11,27 @@ let skyLinesPromise = null;
 let channelPromise = null;
 
 export function loadCatalogue() {
-  cataloguePromise ??= fetch(url('../data/images.json')).then((r) => {
-    if (!r.ok) throw new Error(`Could not load the image catalogue (${r.status})`);
-    return r.json();
-  });
+  cataloguePromise ??= fetch(url('../data/images.json'))
+    .then((r) => {
+      if (!r.ok) throw new Error(`Could not load the image catalogue (${r.status})`);
+      return r.json();
+    })
+    .then(numberPlates);
   return cataloguePromise;
+}
+
+/**
+ * Numbers every photograph in the order it entered the collection, oldest
+ * first. The number is printed beside the title everywhere it appears, so it
+ * has to stay the same whatever a page happens to be sorted by.
+ */
+function numberPlates(catalogue) {
+  [...catalogue.images]
+    .sort((a, b) => (a.published || '').localeCompare(b.published || ''))
+    .forEach((image, i) => {
+      image.plate = i + 1;
+    });
+  return catalogue;
 }
 
 export function loadSkyLines() {
@@ -36,24 +52,29 @@ export function loadChannel() {
 
 /* --- Coordinates ------------------------------------------------- */
 
-/** Right ascension in degrees to sexagesimal hours, e.g. "22h 32m 17.0s". */
+/**
+ * Right ascension in degrees to sexagesimal hours, e.g. "22h 32m 17.0s".
+ * Rounded to tenths of a second before it is split up, so a value a hair
+ * under the hour reads 6h 00m 00.0s rather than 5h 59m 60.0s.
+ */
 export function formatRa(deg) {
   if (deg == null) return 'Not recorded';
   const hours = ((deg % 360) + 360) % 360 / 15;
-  const h = Math.floor(hours);
-  const m = Math.floor((hours - h) * 60);
-  const s = ((hours - h) * 60 - m) * 60;
+  const tenths = Math.round(hours * 36000) % 864000;
+  const h = Math.floor(tenths / 36000);
+  const m = Math.floor((tenths % 36000) / 600);
+  const s = (tenths % 600) / 10;
   return `${h}h ${String(m).padStart(2, '0')}m ${s.toFixed(1).padStart(4, '0')}s`;
 }
 
-/** Declination in degrees to sexagesimal, e.g. "+40° 37′ 12″". */
+/** Declination in degrees to sexagesimal, e.g. "+40° 37′ 12″", rounded the same way. */
 export function formatDec(deg) {
   if (deg == null) return 'Not recorded';
   const sign = deg < 0 ? '−' : '+';
-  const abs = Math.abs(deg);
-  const d = Math.floor(abs);
-  const m = Math.floor((abs - d) * 60);
-  const s = Math.round(((abs - d) * 60 - m) * 60);
+  const seconds = Math.round(Math.abs(deg) * 3600);
+  const d = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  const s = seconds % 60;
   return `${sign}${d}° ${String(m).padStart(2, '0')}′ ${String(s).padStart(2, '0')}″`;
 }
 
@@ -94,12 +115,15 @@ export function formatDate(iso) {
   });
 }
 
+/** The plain calendar date, for columns that have to line up. */
+export const isoDate = (iso) => (iso ? String(iso).slice(0, 10) : '');
+
 export function formatNightRange(acquisitions) {
   const { firstNight, lastNight, nightCount } = acquisitions ?? {};
   if (!firstNight) return 'Not recorded';
   const nights = `${nightCount} night${nightCount === 1 ? '' : 's'}`;
-  if (firstNight === lastNight) return `${nights} · ${formatDate(firstNight)}`;
-  return `${nights} · ${formatDate(firstNight)} to ${formatDate(lastNight)}`;
+  if (firstNight === lastNight) return `${nights}, ${formatDate(firstNight)}`;
+  return `${nights}, ${formatDate(firstNight)} to ${formatDate(lastNight)}`;
 }
 
 /* --- Presentation ------------------------------------------------ */
@@ -127,13 +151,13 @@ export const apodFeature = (image) =>
 export function topAward(image) {
   const apod = apodFeature(image);
   if (apod) {
-    return { label: 'NASA APOD', short: 'NASA APOD', className: 'chip--apod', url: apod.url };
+    return { label: 'NASA APOD', short: 'NASA APOD', className: 'award--apod', url: apod.url };
   }
   const a = image.awards;
-  if (a.isIotd) return { label: 'Image of the Day', short: 'IOTD', className: 'chip--iotd' };
-  if (a.isTopPick) return { label: 'Top Pick', short: 'Top Pick', className: 'chip--tp' };
+  if (a.isIotd) return { label: 'Image of the Day', short: 'IOTD', className: 'award--iotd' };
+  if (a.isTopPick) return { label: 'Top Pick', short: 'Top Pick', className: 'award--tp' };
   if (a.isTopPickNomination)
-    return { label: 'Top Pick Nomination', short: 'Nominated', className: 'chip--tpn' };
+    return { label: 'Top Pick nomination', short: 'Nominated', className: 'award--tpn' };
   return null;
 }
 

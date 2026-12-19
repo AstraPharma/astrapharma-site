@@ -25,108 +25,128 @@
     <meta name="twitter:image" content="https://astrapharmaq8.com/assets/share-card.jpg" />
     <!-- social:end -->
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0b0a09" />
+    <link rel="preload" href="assets/fonts/bodoni-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/fonts.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/skymap.css" />
   </head>
-  <body class="body--app">
+  <body class="app">
     <header data-nav></header>
 
     <main class="atlas">
-      <!-- ── Left rail: search, filters, the list of every image ── -->
-      <aside class="rail" id="rail">
+      <!-- The collection, searchable and sortable, beside the sky -->
+      <aside class="rail" id="rail" aria-label="The collection">
         <div class="rail__head">
-          <!-- Only shown on narrow screens, where the rail covers the map and
-               the hamburger that opened it. -->
+          <!-- Only shown on narrow screens, where the list covers the sky. -->
           <button class="rail__close" id="rail-close" type="button">
             <span aria-hidden="true">←</span> Back to the sky
           </button>
-          <div class="rail__search">
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6" />
-              <path d="M11 11l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-            </svg>
+
+          <div class="rail__title">
+            <h2>The Collection</h2>
+            <span class="rail__count" id="rail-count"></span>
+          </div>
+
+          <label class="field">
+            <span>Search</span>
             <input
               id="search"
               type="search"
-              placeholder="Search targets, gear, constellations…"
+              placeholder="Target, equipment, constellation"
               autocomplete="off"
-              aria-label="Search images"
             />
-          </div>
+          </label>
+
           <div class="rail__filters">
-            <select id="filter-constellation" aria-label="Filter by constellation">
-              <option value="">All constellations</option>
-            </select>
-            <select id="sort" aria-label="Sort images">
-              <option value="published">Newest first</option>
-              <option value="integration">Most integration</option>
-              <option value="likes">Most liked</option>
-              <option value="ra">Right ascension</option>
-              <option value="title">Title A to Z</option>
-            </select>
+            <label class="field">
+              <span>Constellation</span>
+              <select id="filter-constellation">
+                <option value="">All</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Order</span>
+              <select id="sort">
+                <option value="published">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="integration">Longest integration</option>
+                <option value="likes">Most liked</option>
+                <option value="ra">Right ascension</option>
+                <option value="title">Title</option>
+              </select>
+            </label>
           </div>
-          <div class="rail__count" id="rail-count"></div>
         </div>
         <ul class="rail__list" id="rail-list"></ul>
       </aside>
 
-      <!-- ── The sky ── -->
+      <!-- The sky -->
       <div class="sky-wrap">
         <div id="sky" class="sky"></div>
         <canvas id="sky-thumbs" class="sky-thumbs"></canvas>
-        <div class="sky-vignette" aria-hidden="true"></div>
 
-        <!-- First-run introduction, dismissed on entry -->
+        <!-- Title card, cleared on entry -->
         <div class="intro" id="intro">
-          <div class="intro__panel">
-            <span class="brand-lockup intro__lockup" aria-label="AstraPharma"></span>
+          <div class="intro__card">
+            <p class="intro__kicker">An atlas of the night sky</p>
+            <h1 class="intro__title">The night sky, <em>drawn in photographs</em></h1>
             <p class="intro__lede">
-              Seven hundred hours of the night sky, put back where they came from.
-              Every photograph below sits in the exact patch of sky it was taken from.
+              Every photograph in the collection, returned to the exact patch of sky
+              it was taken from.
             </p>
-            <div class="intro__stats" id="intro-stats"></div>
-            <button class="btn btn--primary intro__go" type="button" id="intro-go">
-              Explore the sky
-            </button>
-            <p class="intro__hint">Drag to pan · scroll to zoom · click a frame to open it</p>
+            <div class="figures intro__figures" id="intro-stats"></div>
+            <div class="intro__go">
+              <button class="btn btn--solid" type="button" id="intro-go">Enter the atlas</button>
+              <p class="intro__hint">
+                <span class="intro__hint--fine">Drag to pan, scroll to zoom</span>
+                <span class="intro__hint--coarse">Drag to pan, pinch to zoom</span>
+              </p>
+            </div>
           </div>
         </div>
 
         <div class="sky-loading" id="sky-loading">
-          <div class="sky-loading__ring"></div>
+          <div class="sky-loading__line"></div>
           <p>Opening the sky</p>
         </div>
 
-        <button class="rail-toggle" id="rail-toggle" type="button" aria-label="Show image list">
-          <span></span><span></span><span></span>
+        <button class="rail-toggle" id="rail-toggle" type="button" aria-label="Show the collection">
+          <span class="rail-toggle__icon" aria-hidden="true"></span>
+          <span>Collection</span>
         </button>
 
         <!-- Preview card. Follows the cursor on a mouse; on touch it pins to
-             the bottom, and tapping it opens the full details. -->
+             the bottom, and tapping it opens the full record. -->
         <div class="sky-tip" id="sky-tip" hidden>
           <img alt="" id="sky-tip-img" />
           <div class="sky-tip__text">
             <strong id="sky-tip-title"></strong>
             <span id="sky-tip-sub"></span>
-            <span class="sky-tip__cta" id="sky-tip-cta">Tap for full details</span>
+            <span class="sky-tip__cta" id="sky-tip-cta">Tap again for the full record</span>
           </div>
           <button class="sky-tip__close" id="sky-tip-close" type="button" aria-label="Dismiss">
-            &times;
+            <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
           </button>
         </div>
 
-        <!-- Controls -->
+        <!-- Instruments -->
         <div class="sky-controls">
           <div class="sky-controls__group">
-            <button class="sky-btn" type="button" data-zoom="in" aria-label="Zoom in">+</button>
-            <button class="sky-btn" type="button" data-zoom="out" aria-label="Zoom out">−</button>
-            <button class="sky-btn sky-btn--wide" type="button" id="reset-view">Whole sky</button>
+            <button class="sky-btn sky-btn--icon" type="button" data-zoom="in" aria-label="Zoom in">
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.1"/></svg>
+            </button>
+            <button class="sky-btn sky-btn--icon" type="button" data-zoom="out" aria-label="Zoom out">
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h10" stroke="currentColor" stroke-width="1.1"/></svg>
+            </button>
           </div>
+          <button class="sky-btn" type="button" id="reset-view">Whole sky</button>
 
           <details class="sky-panel" id="layers-panel">
-            <summary>Layers</summary>
+            <summary class="sky-btn">Layers</summary>
             <div class="sky-panel__body">
+              <p class="sky-panel__h">The sky</p>
               <label class="sky-toggle">
                 <input type="checkbox" id="t-figures" /><span>Constellation figures</span>
               </label>
@@ -139,18 +159,19 @@
               <label class="sky-toggle">
                 <input type="checkbox" id="t-grid" /><span>Coordinate grid</span>
               </label>
-              <hr />
+
+              <p class="sky-panel__h">The photographs</p>
               <label class="sky-toggle">
-                <input type="checkbox" id="t-fields" checked /><span>My fields</span>
+                <input type="checkbox" id="t-fields" checked /><span>Outlines of each field</span>
               </label>
               <label class="sky-toggle">
-                <input type="checkbox" id="t-photos" checked /><span>Photos on the sky</span>
+                <input type="checkbox" id="t-photos" checked /><span>Photographs on the sky</span>
               </label>
               <label class="sky-toggle">
                 <input type="checkbox" id="t-sharpen" checked /><span>Sharpen when zoomed in</span>
               </label>
-              <hr />
-              <label class="sky-select">
+
+              <label class="field sky-panel__field">
                 <span>Sky survey</span>
                 <!--
                   Keys, not URLs. The controller works out at load which data
@@ -159,20 +180,20 @@
                   available one.
                 -->
                 <select id="survey">
-                  <option value="gaia">Gaia colour sky</option>
                   <option value="mellinger">Mellinger wide field</option>
+                  <option value="gaia">Gaia colour sky</option>
                   <option value="dss2">DSS2 colour</option>
                   <option value="panstarrs">PanSTARRS, sharpest</option>
-                  <option value="halpha">Finkbeiner H-alpha</option>
+                  <option value="halpha">Finkbeiner Hα</option>
                   <option value="allwise">AllWISE infrared</option>
                   <option value="2mass">2MASS near infrared</option>
                   <option value="dss2red">DSS2 red</option>
                 </select>
               </label>
-              <label class="sky-select">
+              <label class="field sky-panel__field">
                 <span>Projection</span>
                 <select id="projection">
-                  <option value="AIT">Aitoff (all sky)</option>
+                  <option value="AIT">Aitoff, the whole sky</option>
                   <option value="SIN">Orthographic</option>
                   <option value="MOL">Mollweide</option>
                   <option value="MER">Mercator</option>
@@ -182,10 +203,10 @@
           </details>
         </div>
 
-        <div class="sky-readout mono" id="readout">
-          <span data-k="RA" id="ro-ra">···</span>
-          <span data-k="Dec" id="ro-dec">···</span>
-          <span data-k="FOV" id="ro-fov">···</span>
+        <div class="sky-readout" id="readout">
+          <span><b>RA</b><span id="ro-ra">···</span></span>
+          <span><b>Dec</b><span id="ro-dec">···</span></span>
+          <span class="sky-readout__fov"><b>Field</b><span id="ro-fov">···</span></span>
         </div>
       </div>
     </main>

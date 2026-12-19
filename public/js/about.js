@@ -1,11 +1,10 @@
 /* ---------------------------------------------------------------
-   About page. The numbers, sites and equipment list are generated
+   About page. The figures, sites and equipment list are generated
    from the catalogue so they never drift out of date; the story is
    Ali's own words, taken from the channel data.
    --------------------------------------------------------------- */
 
-import { formatDate, loadCatalogue, loadChannel } from './data.js';
-import { watchReveals } from './chrome.js';
+import { loadCatalogue, loadChannel } from './data.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -16,7 +15,15 @@ const esc = (s) =>
 
 const COUNTRIES = { KW: 'Kuwait' };
 
-// Hardware only — software is harvested but deliberately not listed here.
+/* A date written out in full, e.g. 2 December 2026. */
+const longDate = (iso) =>
+  iso
+    ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+    : '';
+
+const plural = (n, one, many) => `${n.toLocaleString('en-GB')} ${n === 1 ? one : many}`;
+
+// Hardware only. Software is harvested but deliberately not listed here.
 const GEAR_GROUPS = [
   ['telescopes', 'Telescopes'],
   ['cameras', 'Cameras'],
@@ -27,6 +34,9 @@ const GEAR_GROUPS = [
   ['guidingCameras', 'Guiding cameras'],
 ];
 
+// Two columns of three; anything past that folds away behind a toggle.
+const VISIBLE_GEAR = 6;
+
 const listSentence = (parts) =>
   parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}`;
 
@@ -34,7 +44,35 @@ async function main() {
   const [catalogue, channel] = await Promise.all([loadCatalogue(), loadChannel()]);
   const { totals, equipment, sites } = catalogue;
 
-  /* --- Story ------------------------------------------------------- */
+  /* --- Portrait -------------------------------------------------------- */
+
+  // Let the name take the width rather than show a broken frame.
+  const portrait = $('portrait');
+  const noPortrait = () => $('hero').classList.add('no-portrait');
+  portrait.addEventListener('error', noPortrait);
+  if (portrait.complete && portrait.naturalWidth === 0) noPortrait();
+
+  /* --- Figures ---------------------------------------------------------- */
+
+  const stats = [
+    [String(totals.images), 'Photographs'],
+    [Math.round(totals.integrationHours).toLocaleString('en-GB'), 'Hours of exposure'],
+    [totals.frames.toLocaleString('en-GB'), 'Subframes'],
+    [String(totals.constellations.length), 'Constellations'],
+    [String(totals.iotd + totals.topPicks), 'AstroBin awards'],
+    [String(totals.apod), 'NASA APOD'],
+  ];
+  $('stats').innerHTML = stats
+    .map(
+      ([value, label]) =>
+        `<div class="figure"><span class="figure__v">${esc(value)}</span>` +
+        `<span class="figure__k">${esc(label)}</span></div>`,
+    )
+    .join('');
+
+  $('stats-note').textContent = `Figures from the catalogue as of ${longDate(catalogue.generated)}`;
+
+  /* --- Story --------------------------------------------------------------- */
 
   // Ali's own account. Each paragraph may carry a style: "lede" opens the
   // piece larger, "feature" is the line the story turns on, "quote" is spoken.
@@ -44,108 +82,76 @@ async function main() {
       .map((paragraph) => {
         const text = esc(paragraph.text);
         if (paragraph.style === 'quote') return `<blockquote>${text}</blockquote>`;
+        if (paragraph.style === 'feature') return `<p class="is-feature"><span>${text}</span></p>`;
         const cls = paragraph.style ? ` class="is-${paragraph.style}"` : '';
         return `<p${cls}>${text}</p>`;
       })
       .join('') +
-    `<p class="story__signature">${esc(story.signature)}<span>${esc(
-      formatDate(story.date),
-    )}</span></p>`;
+    `<p class="story__signature"><span class="story__name">${esc(story.signature)}</span>` +
+    `<span class="story__date">${esc(longDate(story.date))}</span></p>`;
 
-  // Close the layout up rather than show a broken frame if no portrait is set.
-  const portrait = $('portrait');
-  portrait.addEventListener('error', () => {
-    portrait.closest('.story').classList.add('no-portrait');
-  });
-  if (portrait.complete && portrait.naturalWidth === 0) {
-    portrait.closest('.story').classList.add('no-portrait');
-  }
-
-  /* --- Stat band --------------------------------------------------- */
-
-  const stats = [
-    [String(totals.images), 'Published images'],
-    [Math.round(totals.integrationHours).toLocaleString(), 'Hours of integration'],
-    [totals.frames.toLocaleString(), 'Subframes stacked'],
-    [String(totals.constellations.length), 'Constellations'],
-    [String(totals.iotd + totals.topPicks), 'Editor awards'],
-    [String(totals.apod), 'NASA APOD'],
-  ];
-  $('stats').innerHTML = stats
-    .map(
-      ([value, label]) =>
-        `<div class="stat"><div class="stat__v">${esc(value)}</div>` +
-        `<div class="stat__k">${esc(label)}</div></div>`,
-    )
-    .join('');
-
-  /* --- Observing sites --------------------------------------------- */
+  /* --- Observing sites ------------------------------------------------------ */
 
   $('sites').innerHTML = sites
     .map((site) => {
       const where = [site.state, COUNTRIES[site.country] ?? site.country]
         .filter(Boolean)
         .join(', ');
-      const bortle =
-        site.bortle != null ? `<span class="chip">Bortle ${esc(site.bortle)}</span>` : '';
+      const facts = [plural(site.images, 'photograph', 'photographs')];
+      if (site.bortle != null) facts.push(`Bortle ${site.bortle}`);
       return `<div class="site">
-          <div class="site__name">${esc(site.name)}</div>
-          <div class="site__where">${esc(where)}</div>
-          <div class="site__meta">
-            <span class="chip">${site.images} image${site.images === 1 ? '' : 's'}</span>
-            ${bortle}
-          </div>
+          <h3 class="site__name">${esc(site.name)}</h3>
+          <p class="site__where">${esc(where)}</p>
+          <p class="site__facts">${esc(facts.join(' · '))}</p>
         </div>`;
     })
     .join('');
 
-  /* --- Equipment ---------------------------------------------------- */
-
-  // Every column shows the same number of items so the grid reads evenly;
-  // anything past that folds away behind a toggle.
-  const VISIBLE_GEAR = 5;
+  /* --- Equipment --------------------------------------------------------------- */
 
   const gearLine = (g) =>
-    `<div class="gear-line"><span>${esc(g.name)}</span>
-      <span class="gear-line__count">${g.images}×</span>
-    </div>`;
+    `<li class="gear__item"><span>${esc(g.name)}</span>` +
+    `<span class="gear__count" title="Credited on ${esc(plural(g.images, 'photograph', 'photographs'))}">${g.images}</span></li>`;
 
   $('gear').innerHTML = GEAR_GROUPS.map(([key, label]) => {
     const items = equipment.filter((g) => g.category === key);
     if (!items.length) return '';
 
-    const shown = items.slice(0, VISIBLE_GEAR).map(gearLine).join('');
     const rest = items.slice(VISIBLE_GEAR);
     const more = rest.length
-      ? `<div class="gear-more"><div>${rest.map(gearLine).join('')}</div></div>
-         <button class="gear-toggle" type="button" aria-expanded="false"
+      ? `<button class="gear__toggle arrow-link" type="button" aria-expanded="false"
                  data-count="${rest.length}">Show ${rest.length} more</button>`
       : '';
 
-    return `<div class="gear-group">
-        <h3 class="gear-group__title">${esc(label)}</h3>${shown}${more}
+    return `<div class="gear__group">
+        <h3 class="gear__label">${esc(label)}</h3>
+        <div class="gear__body">
+          <ul class="gear__list">${items.slice(0, VISIBLE_GEAR).map(gearLine).join('')}</ul>
+          ${rest.length ? `<ul class="gear__list gear__more">${rest.map(gearLine).join('')}</ul>` : ''}
+          ${more}
+        </div>
       </div>`;
   }).join('');
 
   $('gear').addEventListener('click', (event) => {
-    const toggle = event.target.closest('.gear-toggle');
+    const toggle = event.target.closest('.gear__toggle');
     if (!toggle) return;
-    const group = toggle.closest('.gear-group');
+    const group = toggle.closest('.gear__group');
     const open = group.classList.toggle('is-open');
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.textContent = open ? 'Show less' : `Show ${toggle.dataset.count} more`;
+    toggle.textContent = open ? 'Show fewer' : `Show ${toggle.dataset.count} more`;
   });
 
-  /* --- Recognition --------------------------------------------------- */
+  /* --- Recognition --------------------------------------------------------------- */
 
   const awards = [];
-  if (totals.iotd) awards.push(`${totals.iotd} Image of the Day`);
-  if (totals.topPicks) awards.push(`${totals.topPicks} Top Picks`);
+  if (totals.iotd) awards.push(plural(totals.iotd, 'Image of the Day', 'Images of the Day'));
+  if (totals.topPicks) awards.push(plural(totals.topPicks, 'Top Pick', 'Top Picks'));
   if (totals.topPickNominations)
-    awards.push(`${totals.topPickNominations} Top Pick nominations`);
+    awards.push(plural(totals.topPickNominations, 'Top Pick nomination', 'Top Pick nominations'));
 
   $('awards-text').textContent = awards.length
-    ? `AstroBin's editors have awarded this collection ${listSentence(awards)}.`
+    ? `In all, AstroBin’s editors have given the collection ${listSentence(awards)}.`
     : '';
 
   // The two honours that deserve more than a line in a paragraph: a NASA
@@ -157,8 +163,7 @@ async function main() {
     if (!apod) continue;
     honours.push({
       image,
-      modifier: 'honour--apod',
-      eyebrow: 'NASA Astronomy Picture of the Day',
+      kicker: 'NASA Astronomy Picture of the Day',
       title: apod.title,
       date: apod.date,
       url: apod.url,
@@ -170,8 +175,7 @@ async function main() {
     if (!image.awards.isIotd) continue;
     honours.push({
       image,
-      modifier: 'honour--iotd',
-      eyebrow: 'AstroBin Image of the Day',
+      kicker: 'AstroBin Image of the Day',
       title: image.title,
       date: image.awards.iotdDate ?? image.published,
       url: image.astrobinUrl,
@@ -179,28 +183,26 @@ async function main() {
     });
   }
 
-  const host = $('honours');
-  if (host && honours.length) {
-    host.innerHTML = honours
-      .map((h) => {
-        const thumb = h.image.thumbnails.card || h.image.thumbnails.regular || '';
-        // The APOD title already differs from the image title; the IOTD title
-        // is the image itself, so there is nothing to repeat underneath.
-        const subject = h.title === h.image.title ? '' : ` · ${h.image.title}`;
-        return `<a class="honour ${h.modifier}" href="${esc(h.url)}" target="_blank" rel="noopener">
-            <img class="honour__img" src="${esc(thumb)}" alt="${esc(h.image.title)}" loading="lazy">
-            <span class="honour__body">
-              <span class="honour__eyebrow">${esc(h.eyebrow)}</span>
-              <strong class="honour__title">${esc(h.title)}</strong>
-              <span class="honour__meta">${esc(formatDate(h.date))}${esc(subject)}</span>
-              <span class="honour__link">${esc(h.cta)} ↗</span>
-            </span>
-          </a>`;
-      })
-      .join('');
-  }
-
-  watchReveals();
+  $('honours').innerHTML = honours
+    .map((h) => {
+      const small = h.image.thumbnails.regular || h.image.thumbnails.card || '';
+      const large = h.image.thumbnails.hd || small;
+      // The APOD title differs from the photograph's own; an Image of the
+      // Day is the photograph itself, so there is nothing to repeat.
+      const subject = h.title === h.image.title ? '' : ` · ${h.image.title}`;
+      return `<a class="honour" href="${esc(h.url)}" target="_blank" rel="noopener">
+          <span class="honour__frame">
+            <img class="fade-in" src="${esc(small)}" srcset="${esc(small)} 620w, ${esc(large)} 1824w"
+                 sizes="(max-width: 640px) 88vw, (max-width: 1000px) 44vw, 380px"
+                 alt="${esc(h.image.title)}" loading="lazy" onload="this.classList.add('is-loaded')">
+          </span>
+          <span class="honour__kicker">${esc(h.kicker)}</span>
+          <span class="honour__title">${esc(h.title)}</span>
+          <span class="honour__meta">${esc(longDate(h.date))}${esc(subject)}</span>
+          <span class="honour__link arrow-link arrow-link--out">${esc(h.cta)}</span>
+        </a>`;
+    })
+    .join('');
 }
 
 main().catch((err) => {

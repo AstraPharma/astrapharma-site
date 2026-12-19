@@ -1,125 +1,221 @@
-/* ---------------------------------------------------------------
-   Videos page: thumbnails linking out to the YouTube channel.
-   --------------------------------------------------------------- */
+/* ==========================================================================
+   Videos
 
-.videos__actions {
-  margin-top: 26px;
-}
+   The latest video presented large with its title beside it, then the rest
+   of the channel three to a row. Every link goes out to YouTube.
+   ========================================================================== */
 
-.videos__grid {
+/* --- The latest -------------------------------------------------------------- */
+
+.lead-film__link {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 28px 24px;
-  margin-top: 46px;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: clamp(32px, 4.4vw, 80px);
+  align-items: end;
 }
 
-.video {
-  display: block;
-  color: inherit;
-  transition: transform var(--med);
-}
-
-.video:hover {
-  color: inherit;
-  transform: translateY(-3px);
-}
-
-.video__frame {
+.lead-film__frame,
+.film__frame {
   position: relative;
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: var(--bg-2);
-  border: 1px solid var(--line);
+  display: block;
   aspect-ratio: 16 / 9;
-  transition: border-color var(--med), box-shadow var(--med);
+  overflow: hidden;
+  background: var(--night-1);
 }
 
-.video:hover .video__frame {
-  border-color: var(--gold-dim);
-  box-shadow: var(--shadow);
-}
-
-.video__frame img {
+.lead-film__frame img,
+.film__frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
-  transition: opacity var(--med), transform 700ms var(--ease);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 1.6s var(--ease-out);
 }
 
-.video__frame img.is-loaded {
-  opacity: 1;
+.lead-film__link:hover .lead-film__frame img,
+.film:hover .film__frame img {
+  transform: scale(1.025);
 }
 
-.video:hover .video__frame img {
-  transform: scale(1.04);
-}
-
-.video__play {
+/* A thin ring with the play mark inside, filled on hover. */
+.play {
   position: absolute;
-  inset: 0;
+  left: clamp(20px, 2.4vw, 36px);
+  bottom: clamp(20px, 2.4vw, 36px);
   display: grid;
   place-items: center;
-  background: linear-gradient(180deg, #05070e00 40%, #05070e8c 100%);
-  opacity: 0;
-  transition: opacity var(--med);
-}
-
-.video:hover .video__play {
-  opacity: 1;
-}
-
-.video__play span {
-  width: 54px;
-  height: 54px;
+  width: 72px;
+  height: 72px;
+  border: 1px solid rgba(236, 230, 218, 0.7);
   border-radius: 50%;
+  background: rgba(11, 10, 9, 0.28);
+  transition:
+    background-color 0.5s var(--ease),
+    border-color 0.5s var(--ease);
+}
+
+.play::before {
+  content: '';
+  margin-left: 4px;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-left: 11px solid var(--ivory);
+  transition: border-left-color 0.5s var(--ease);
+}
+
+.lead-film__link:hover .play {
+  background: var(--ivory);
+  border-color: var(--ivory);
+}
+
+.lead-film__link:hover .play::before {
+  border-left-color: var(--night);
+}
+
+.lead-film__text {
   display: grid;
-  place-items: center;
-  background: #05070ecc;
-  border: 1px solid var(--line-strong);
-  backdrop-filter: blur(8px);
-  transform: scale(0.9);
-  transition: transform var(--med);
+  justify-items: start;
+  gap: 22px;
+  padding-bottom: 6px;
 }
 
-.video:hover .video__play span {
-  transform: scale(1);
-}
-
-.video__play svg {
-  width: 17px;
-  height: 17px;
-  fill: var(--gold);
-  margin-left: 3px;
-}
-
-.video__length {
-  position: absolute;
-  right: 9px;
-  bottom: 9px;
-  font-family: var(--mono);
+.lead-film__kicker {
   font-size: 11px;
-  padding: 3px 8px;
-  border-radius: 5px;
-  background: #05070ee0;
-  color: var(--text);
-  border: 1px solid var(--line);
-}
-
-.video__title {
-  font-family: var(--sans);
-  font-size: 14.5px;
   font-weight: 500;
-  line-height: 1.45;
-  margin: 14px 0 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  transition: color var(--fast);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gilt);
 }
 
-.video:hover .video__title {
-  color: var(--gold-bright);
+.lead-film__title {
+  font-family: var(--display);
+  font-size: clamp(1.75rem, 2.5vw, 2.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.014em;
+  color: var(--ivory);
+  text-wrap: balance;
+}
+
+.lead-film__meta {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ivory-3);
+}
+
+.lead-film__text .arrow-link {
+  margin-top: 10px;
+}
+
+.lead-film__link:hover .arrow-link {
+  color: var(--gilt);
+  border-color: var(--gilt);
+}
+
+/* --- The rest of the channel ------------------------------------------------ */
+
+.films__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin: clamp(96px, 9vw, 150px) 0 clamp(40px, 4vw, 60px);
+  padding-top: 44px;
+  border-top: 1px solid var(--hair);
+}
+
+.films__title {
+  font-size: var(--fs-3);
+}
+
+.count {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 19px;
+  color: var(--ivory-3);
+}
+
+.films {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(56px, 5vw, 80px) clamp(24px, 3vw, 48px);
+}
+
+.film {
+  display: grid;
+  align-content: start;
+}
+
+.film__length {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 5px 9px 4px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ivory);
+  background: rgba(11, 10, 9, 0.8);
+}
+
+.film__title {
+  margin-top: 22px;
+  font-family: var(--display);
+  font-size: 19px;
+  line-height: 1.34;
+  color: var(--ivory);
+  text-wrap: pretty;
+  transition: color 0.5s var(--ease);
+}
+
+.film:hover .film__title {
+  color: var(--gilt);
+}
+
+.film__go {
+  margin-top: 12px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ivory-4);
+  transition: color 0.5s var(--ease);
+}
+
+.film:hover .film__go {
+  color: var(--ivory-2);
+}
+
+/* --- Narrower screens --------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .lead-film__link {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .films {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .play {
+    width: 58px;
+    height: 58px;
+  }
+
+  .films {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 48px;
+  }
+
+  .count {
+    font-size: 17px;
+  }
 }

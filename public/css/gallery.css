@@ -1,184 +1,420 @@
-/* ---------------------------------------------------------------
-   Gallery: a column masonry that keeps every frame's real aspect.
-   --------------------------------------------------------------- */
+/* ==========================================================================
+   Gallery
 
-.gallery__toolbar {
+   The collection hung as matted prints: rows of two large frames and three
+   smaller ones in turn, every photograph whole inside its mat. The same
+   collection can be read as an index, a quiet table that sorts by column.
+   ========================================================================== */
+
+/* --- Filters -------------------------------------------------------------- */
+
+.filters {
   display: grid;
-  grid-template-columns: minmax(210px, 1.7fr) repeat(3, minmax(150px, 1fr));
-  gap: 10px;
-  padding: 18px 0 16px;
-  position: sticky;
-  top: 0;
-  background: linear-gradient(var(--bg) 74%, transparent);
-  z-index: 20;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  gap: 28px clamp(24px, 2.8vw, 48px);
+  align-items: end;
+  padding-top: 44px;
+  border-top: 1px solid var(--hair);
 }
 
-.gallery__search {
-  position: relative;
+.filters__bar {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 48px 0 clamp(44px, 4.4vw, 72px);
 }
 
-.gallery__search svg {
+.count {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 19px;
+  color: var(--ivory-3);
+}
+
+/* --- The hang ------------------------------------------------------------------ */
+
+.works {
+  display: grid;
+  row-gap: clamp(64px, 6.6vw, 116px);
+}
+
+.works[hidden],
+.index-wrap[hidden] {
+  display: none;
+}
+
+.hang {
+  --gap: clamp(24px, 3.4vw, 60px);
+  display: flex;
+  justify-content: center;
+  gap: var(--gap);
+}
+
+.hang--2 > .work {
+  flex: 0 0 calc((100% - var(--gap)) / 2);
+}
+
+.hang--3 > .work {
+  flex: 0 0 calc((100% - var(--gap) * 2) / 3);
+}
+
+.work {
+  min-width: 0;
+  cursor: pointer;
+}
+
+.work:focus-visible {
+  outline-offset: 6px;
+}
+
+/* The mat. Its padding scales with the frame, so a small print keeps the
+   same proportions of margin as a large one. */
+.work__frame {
+  position: relative;
+  aspect-ratio: 6 / 5;
+  overflow: hidden;
+  background: var(--night-1);
+  transition: background-color 0.7s var(--ease);
+}
+
+.hang--3 .work__frame {
+  aspect-ratio: 1;
+}
+
+.work__img {
   position: absolute;
-  left: 15px;
-  width: 15px;
-  height: 15px;
-  color: var(--text-faint);
-  pointer-events: none;
-  transition: color var(--fast);
+  top: 8%;
+  left: 8%;
+  width: 84%;
+  height: 84%;
+  object-fit: contain;
+  transition:
+    opacity 0.9s var(--ease),
+    transform 1.4s var(--ease-out);
 }
 
-.gallery__search:focus-within svg {
-  color: var(--gold);
+.hang--3 .work__img {
+  top: 10%;
+  left: 10%;
+  width: 80%;
+  height: 80%;
 }
 
-.gallery__search input {
-  width: 100%;
-  padding: 12px 16px 12px 40px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: #ffffff08;
-  color: var(--text);
-  font: inherit;
+.work:hover .work__frame {
+  background: var(--night-2);
+}
+
+.work:hover .work__img {
+  transform: scale(1.025);
+}
+
+/* The label beneath the print: title and number on the first line, the
+   particulars below, any honour last. */
+.work__caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 24px;
+  padding-top: 24px;
+}
+
+.work__title {
+  font-size: 21px;
+  line-height: 1.28;
+  letter-spacing: -0.005em;
+  transition: color 0.5s var(--ease);
+}
+
+.hang--3 .work__title {
+  font-size: 18.5px;
+}
+
+.work:hover .work__title {
+  color: var(--gilt);
+}
+
+.work__no {
+  grid-column: 2;
+  grid-row: 1;
+  padding-top: 5px;
+  font-family: var(--display);
+  font-style: italic;
   font-size: 14px;
-  transition: border-color var(--fast), background var(--fast);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--ivory-4);
 }
 
-.gallery__search input::placeholder {
-  color: var(--text-faint);
-}
-
-.gallery__toolbar select {
-  padding: 12px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: #ffffff08;
-  color: var(--text-dim);
-  font: inherit;
-  font-size: 13px;
-  transition: border-color var(--fast);
-}
-
-.gallery__toolbar option {
-  background: var(--bg-2);
-  color: var(--text);
-}
-
-.gallery__search input:focus,
-.gallery__toolbar select:focus {
-  outline: none;
-  border-color: var(--gold-dim);
-  background: #ffffff0f;
-}
-
-.gallery__count {
-  font-size: 10px;
-  letter-spacing: 0.2em;
+.work__meta {
+  grid-column: 1 / -1;
+  margin-top: 10px;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--text-faint);
-  margin: 0 0 24px;
+  color: var(--ivory-3);
 }
 
-.gallery__grid {
-  columns: 3;
-  column-gap: 22px;
+.work__award {
+  grid-column: 1 / -1;
+  margin-top: 7px;
+  font-size: 15px;
+  line-height: 1.3;
 }
 
-@media (max-width: 1080px) {
-  .gallery__grid {
-    columns: 2;
+/* --- Nothing found ---------------------------------------------------------- */
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+  padding: clamp(64px, 8vw, 120px) 0;
+  text-align: center;
+}
+
+.empty p {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  color: var(--ivory-2);
+}
+
+/* --- The index ---------------------------------------------------------------- */
+
+.index-wrap {
+  overflow-x: auto;
+}
+
+.index {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.index th {
+  padding: 0 20px 16px 0;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ivory-4);
+  border-bottom: 1px solid var(--hair-2);
+}
+
+.index th[data-sort] {
+  cursor: pointer;
+  color: var(--ivory-3);
+  transition: color 0.3s var(--ease);
+}
+
+.index th[data-sort]:hover {
+  color: var(--ivory);
+}
+
+.index th[aria-sort] {
+  color: var(--gilt);
+}
+
+.index th[aria-sort='ascending']::after,
+.index th[aria-sort='descending']::after {
+  margin-left: 0.6em;
+  letter-spacing: 0;
+}
+
+.index th[aria-sort='ascending']::after {
+  content: '↑';
+}
+
+.index th[aria-sort='descending']::after {
+  content: '↓';
+}
+
+.index td {
+  padding: 14px 20px 14px 0;
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--ivory-2);
+  vertical-align: middle;
+  border-bottom: 1px solid var(--hair);
+}
+
+.index tbody tr {
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease);
+}
+
+.index tbody tr:hover {
+  background: var(--night-1);
+}
+
+.index tbody tr:focus-visible {
+  outline-offset: -1px;
+}
+
+.index th:first-child,
+.index td:first-child {
+  padding-left: 12px;
+}
+
+.index .index__num {
+  text-align: right;
+}
+
+.index td.index__no {
+  width: 3.5em;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--ivory-4);
+}
+
+.index__title {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 260px;
+}
+
+.index__thumb {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  background: var(--night-3);
+}
+
+.index__name {
+  font-family: var(--display);
+  font-size: 17px;
+  line-height: 1.3;
+  white-space: normal;
+  color: var(--ivory);
+  transition: color 0.3s var(--ease);
+}
+
+.index tbody tr:hover .index__name {
+  color: var(--gilt);
+}
+
+.index .award {
+  font-size: 15px;
+}
+
+.index__none {
+  color: var(--ivory-4);
+}
+
+/* --- Narrower screens ------------------------------------------------------- */
+
+@media (max-width: 1240px) {
+  .index .index__extra {
+    display: none;
+  }
+}
+
+@media (max-width: 1000px) {
+  .filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .gallery__toolbar {
-    grid-template-columns: 1fr 1fr;
+  .filters__search {
+    grid-column: 1 / -1;
+  }
+
+  /* Two to a row, all the same shape. The rows of the hang dissolve into
+     one grid so nothing is left stranded. */
+  .works {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 64px clamp(20px, 3.4vw, 36px);
+  }
+
+  .hang {
+    display: contents;
+  }
+
+  .hang--3 .work__frame,
+  .work__frame {
+    aspect-ratio: 1;
+  }
+
+  .hang--3 .work__img,
+  .work__img {
+    top: 9%;
+    left: 9%;
+    width: 82%;
+    height: 82%;
+  }
+
+  .hang--3 .work__title,
+  .work__title {
+    font-size: 18.5px;
+  }
+}
+
+@media (max-width: 760px) {
+  .index .index__opt {
+    display: none;
   }
 }
 
 @media (max-width: 640px) {
-  .gallery__grid {
-    columns: 1;
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
 
-.card {
-  break-inside: avoid;
-  margin-bottom: 22px;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: var(--bg-1);
-  border: 1px solid var(--line);
-  cursor: pointer;
-  position: relative;
-  transition: border-color var(--med), transform var(--med), box-shadow var(--med),
-    opacity var(--slow);
-}
+  .filters .field:last-child {
+    grid-column: 1 / -1;
+  }
 
-.card:hover,
-.card:focus-visible {
-  border-color: var(--gold-dim);
-  transform: translateY(-4px);
-  box-shadow: var(--shadow);
-}
+  .filters__bar {
+    margin-top: 40px;
+  }
 
-.card__frame {
-  overflow: hidden;
-  background: var(--bg-2);
-}
+  .count {
+    font-size: 16px;
+    white-space: nowrap;
+  }
 
-.card__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transform: scale(1.02);
-  transition: opacity 600ms var(--ease), transform 800ms var(--ease);
-}
+  .filters__bar .switch button {
+    padding: 0 13px;
+    letter-spacing: 0.16em;
+  }
 
-.card__img.is-loaded {
-  opacity: 1;
-  transform: none;
-}
+  .works {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 56px;
+  }
 
-.card:hover .card__img {
-  transform: scale(1.03);
-}
+  /* One to a row: the mat follows the photograph's own proportions. */
+  .hang--3 .work__frame,
+  .work__frame {
+    aspect-ratio: auto;
+    padding: 7%;
+  }
 
-.card__badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  backdrop-filter: blur(10px);
-}
+  .hang--3 .work__img,
+  .work__img {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--ratio);
+  }
 
-.card__body {
-  padding: 15px 17px 17px;
-}
+  .index__title {
+    min-width: 0;
+  }
 
-.card__title {
-  font-family: var(--sans);
-  font-size: 14.5px;
-  font-weight: 500;
-  line-height: 1.4;
-  margin-bottom: 8px;
-  transition: color var(--fast);
-}
+  .index__thumb {
+    width: 40px;
+    height: 40px;
+  }
 
-.card:hover .card__title {
-  color: var(--gold-bright);
-}
-
-.card__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  font-size: 11.5px;
-  color: var(--text-faint);
-  letter-spacing: 0.02em;
-}
-
-.gallery__empty {
-  padding: 70px 0;
-  text-align: center;
-  color: var(--text-faint);
+  .index__name {
+    font-size: 16px;
+  }
 }

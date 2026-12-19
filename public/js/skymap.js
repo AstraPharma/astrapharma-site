@@ -30,13 +30,14 @@ const WHOLE_SKY_FOV = 240;
 const MIN_FOV = 0.03;
 const MAX_FOV = 320;
 
-// Overlay colours. These sit on top of the Mellinger wide-field survey, whose
-// Milky Way band is bright and warm, so they are pitched light and cool enough
-// to stay legible over it as well as over empty sky.
-const FIGURE_COLOUR = '#93bce6';
-const BORDER_COLOUR = '#6d80a6';
-const LABEL_COLOUR = '#dce8f7';
-const GRID_COLOUR = '#7286ab';
+// Overlay colours. These sit on top of a photographic wide view, Mellinger or
+// the Gaia sky behind it, whose Milky Way band is bright and warm in either
+// case, so they are pitched light and cool enough to stay legible over it as
+// well as over empty sky.
+const FIGURE_COLOUR = '#a3b6cf';
+const BORDER_COLOUR = '#66748d';
+const LABEL_COLOUR = '#e2e6ec';
+const GRID_COLOUR = '#6e7a90';
 
 // Where the sky imagery comes from. Strasbourg is preferred whenever it
 // answers, because it is the only source carrying Mellinger, PanSTARRS and the
@@ -69,19 +70,25 @@ const SURVEYS = [
   { key: 'dss2red', cds: CDS + '/DSS/DSS2Merged' },
 ];
 
-// The wide view used to be Mellinger, which lives only in Strasbourg, so when
-// that data centre went dark the atlas had nothing good to fall back on. DSS2
-// shows its plate seams at that scale and AllWISE its scan tracks, and 2MASS,
+// The wide view is Mellinger, which is what this atlas was built around. It is
+// a photographic mosaic of the whole sky, and nothing else at that scale reads
+// as warmly: DSS2 shows its plate seams, AllWISE its scan tracks, and 2MASS,
 // the best of a bad set, is infrared and reads as the wrong colour entirely.
 //
-// So the wide view is now ours. It is Gaia's colour sky, which ESA publishes as
-// a 40000 by 20000 image, reprojected here into sky tiles. At 26 arcsec per
-// pixel it is a shade finer than Mellinger's own 36, it is real optical data
-// rather than a rendering, and it cannot go offline while the site is up.
+// Mellinger lives only in Strasbourg, so when that data centre went dark in
+// October 2026 the atlas lost it. The answer was to build our own whole-sky map
+// from Gaia's colour sky, which ESA publishes as a 40000 by 20000 image,
+// reprojected here into sky tiles. At 26 arcsec per pixel it is a shade finer
+// than Mellinger's own 36, and it cannot go offline while the site is up.
 //
-// It still softens as you zoom, as any whole-sky map does, so DSS2 continues to
-// take over once the field is small enough for the difference to show.
-const WIDE_KEY = 'gaia';
+// Strasbourg is answering again, so Mellinger is the default once more and the
+// Gaia sky stands behind it. Which one you get is decided per visit by the
+// probe below, and either way the picker offers both.
+//
+// Both soften as you zoom, as any whole-sky map does, so DSS2 takes over once
+// the field is small enough for the difference to show.
+const WIDE_KEY = 'mellinger';
+const WIDE_SPARE_KEY = 'gaia';
 const SHARP_KEY = 'dss2';
 
 // The renderer itself. This used to be a script tag in the page pointing at
@@ -95,21 +102,13 @@ const ENGINE_URL = 'https://cdn.jsdelivr.net/npm/aladin-lite@3.8.2/dist/aladin.j
 // waits on a host that has stopped answering.
 const CDS_PROBE_MS = 2500;
 
-// Mellinger's pixels are 26 arcsec, so it starts to soften below roughly 7
+// The wide map is 26 arcsec to the pixel, so it starts to soften below 7
 // degrees. The swap is deliberately held back past that point: arriving at one
 // of the photographs lands near 4 degrees, and the Mellinger colour is wanted
 // there. DSS2 takes over only once you zoom past the frame itself. The two
 // thresholds differ so a slow zoom cannot flicker between the two surveys.
 const SHARPEN_BELOW = 3;
 const SOFTEN_ABOVE = 4.5;
-
-// Keyed by the short label from topAward().
-const AWARD_COLOUR = {
-  'NASA APOD': 'var(--gold-bright)',
-  IOTD: 'var(--gold)',
-  'Top Pick': 'var(--ice)',
-  Nominated: 'var(--violet)',
-};
 
 /** Aladin's option and layer names vary between builds; never let one kill the page. */
 function attempt(label, fn) {
@@ -203,7 +202,10 @@ async function boot() {
     const url = survey.self || (onCds ? survey.cds : survey.mirror);
     if (url) surveyUrl.set(survey.key, url);
   }
-  const defaultKey = WIDE_KEY;
+  // Mellinger has no mirror, so it is in the map only when Strasbourg answered.
+  // That makes its presence the test: the wide view falls back to our own sky
+  // exactly when the original cannot be served.
+  const defaultKey = surveyUrl.has(WIDE_KEY) ? WIDE_KEY : WIDE_SPARE_KEY;
   const DEFAULT_SURVEY = surveyUrl.get(defaultKey);
   const SHARP_SURVEY = surveyUrl.get(SHARP_KEY);
   if (!onCds) console.info('[atlas] Strasbourg is not answering. Using mirrors.');
@@ -217,7 +219,7 @@ async function boot() {
     projection: 'AIT',
     cooFrame: 'ICRS',
     target: '6 +10',
-    backgroundColor: '#04060c',
+    backgroundColor: '#080706',
     showReticle: false,
     showZoomControl: false,
     showLayersControl: false,
@@ -238,6 +240,20 @@ async function boot() {
     // party the hash of whichever photograph each visitor opened, and while
     // the data centre is down it is also an uncaught error on every load.
     log: false,
+  });
+
+  // The renderer clears the space around the projected sky to a flat grey
+  // and offers no setting for it (backgroundColor only reaches inside the
+  // projection). Holding its clear colour at the page's own near black lets
+  // the sky sit in the page instead of on a grey card.
+  attempt('surround', () => {
+    const canvas = $('sky').querySelector('.aladin-imageCanvas');
+    const gl = canvas && (canvas.getContext('webgl2') || canvas.getContext('webgl'));
+    if (!gl) return;
+    const clear = gl.clearColor.bind(gl);
+    const hold = () => clear(8 / 255, 7 / 255, 6 / 255, 1);
+    gl.clearColor = hold;
+    hold();
   });
 
   /* --- Constellation figures, borders and names ------------------- */
@@ -271,7 +287,9 @@ async function boot() {
       displayLabel: true,
       labelColumn: 'name',
       labelColor: LABEL_COLOUR,
-      labelFont: '600 13px "Inter", "Segoe UI", sans-serif',
+      // Italic capitals and lower case, the way the classical star atlases
+      // letter their constellations.
+      labelFont: 'italic 400 15px "Bodoni Moda", Didot, serif',
     });
     aladin.addCatalog(catalog);
     catalog.addSources(
@@ -377,6 +395,7 @@ async function boot() {
 
   const SORTS = {
     published: (a, b) => (b.published || '').localeCompare(a.published || ''),
+    oldest: (a, b) => a.plate - b.plate,
     integration: (a, b) => b.acquisitions.totalHours - a.acquisitions.totalHours,
     likes: (a, b) => b.stats.likes - a.stats.likes,
     ra: (a, b) => (a.sky ? a.sky.ra : 999) - (b.sky ? b.sky.ra : 999),
@@ -393,14 +412,13 @@ async function boot() {
   }
 
   function railItem(image) {
+    // Nominations are left to the full record; the list names the honours
+    // that set a photograph apart.
     const award = topAward(image);
-    const dot = award
-      ? '<span class="rail-item__award" style="background:' +
-        (AWARD_COLOUR[award.short] || 'var(--text-faint)') +
-        '" title="' +
-        esc(award.label) +
-        '"></span>'
-      : '';
+    const honour =
+      award && award.className !== 'award--tpn'
+        ? `<span class="rail-item__award award ${award.className}">${esc(award.label)}</span>`
+        : '';
     const place = image.constellation
       ? esc(constellationName.get(image.constellation) || image.constellation)
       : 'Solar system';
@@ -408,35 +426,27 @@ async function boot() {
       ? ' · ' + esc(formatHours(image.acquisitions.totalHours))
       : '';
 
-    return (
-      '<li class="rail-item" data-hash="' +
-      esc(image.hash) +
-      '" tabindex="0" role="button">' +
-      '<img class="rail-item__thumb" loading="lazy" alt="" src="' +
-      esc(image.thumbnails.small || '') +
-      '" onload="this.classList.add(\'is-loaded\')">' +
-      '<div><div class="rail-item__title">' +
-      esc(image.title) +
-      '</div><div class="rail-item__meta">' +
-      dot +
-      '<span>' +
-      place +
-      hours +
-      '</span></div></div></li>'
-    );
+    return `<li class="rail-item" data-hash="${esc(image.hash)}" tabindex="0" role="button">
+        <img class="rail-item__thumb fade-in" loading="lazy" alt=""
+             src="${esc(image.thumbnails.small || '')}" onload="this.classList.add('is-loaded')">
+        <div>
+          <div class="rail-item__title">${esc(image.title)}</div>
+          <div class="rail-item__meta">${place}${hours}</div>
+          ${honour}
+        </div>
+        <span class="rail-item__no">${image.plate}</span>
+      </li>`;
   }
 
   function renderRail() {
     const list = visibleImages();
     listEl.innerHTML = list.length
       ? list.map(railItem).join('')
-      : '<li class="rail__empty">Nothing matches that search.</li>';
+      : '<li class="rail__empty">Nothing matches that search</li>';
 
     const total = images.length;
     countEl.textContent =
-      list.length === total
-        ? total + ' images · ' + mapped.length + ' plotted on the sky'
-        : list.length + ' of ' + total + ' images';
+      list.length === total ? total + ' photographs' : list.length + ' of ' + total;
 
     markRailActive(selected ? selected.hash : null);
   }
@@ -758,11 +768,14 @@ async function boot() {
 
   const intro = $('intro');
   $('intro-stats').innerHTML = [
-    [String(catalogue.totals.images), 'Images'],
-    [String(Math.round(catalogue.totals.integrationHours)), 'Hours'],
+    [String(catalogue.totals.images), 'Photographs'],
+    [String(Math.round(catalogue.totals.integrationHours)), 'Hours of exposure'],
     [String(catalogue.totals.constellations.length), 'Constellations'],
   ]
-    .map(([value, label]) => `<div class="intro__stat"><b>${value}</b><span>${label}</span></div>`)
+    .map(
+      ([value, label]) =>
+        `<div class="figure"><span class="figure__v">${value}</span><span class="figure__k">${label}</span></div>`,
+    )
     .join('');
 
   $('intro-go').addEventListener('click', dismissIntro);

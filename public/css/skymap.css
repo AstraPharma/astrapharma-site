@@ -1,251 +1,206 @@
-/* ---------------------------------------------------------------
-   The sky atlas: full-bleed map, left rail, floating controls,
-   first-run introduction.
-   --------------------------------------------------------------- */
+/* ==========================================================================
+   The sky atlas
 
-.body--app {
+   The collection runs down the left, the sky fills everything else. Over
+   the sky sit a title card on arrival, a small set of instruments at the
+   bottom left and the coordinates at the bottom right. Panels over the sky
+   are solid rather than frosted, so nothing competes with the photographs.
+   ========================================================================== */
+
+body.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
 }
 
 .atlas {
-  /* Positioned, so the rail's absolute placement resolves against the atlas
-     rather than the viewport — otherwise it slides up under the header. */
-  position: relative;
+  flex: 1;
+  min-height: 0;
   display: grid;
-  grid-template-columns: 336px 1fr;
-  height: calc(100vh - var(--nav-h));
-  height: calc(100dvh - var(--nav-h));
+  grid-template-columns: 372px minmax(0, 1fr);
 }
 
-/* --- Left rail ---------------------------------------------------- */
+/* --- The collection ------------------------------------------------- */
 
 .rail {
-  background: var(--bg-1);
-  border-right: 1px solid var(--line);
+  position: relative;
+  z-index: 20;
   display: flex;
   flex-direction: column;
   min-height: 0;
-  z-index: 20;
+  background: var(--night-1);
+  border-right: 1px solid var(--hair);
 }
 
 .rail__head {
-  padding: 18px 16px 16px;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
+  display: grid;
+  gap: 20px;
+  padding: 28px 28px 22px;
+  border-bottom: 1px solid var(--hair);
 }
 
-/* Only needed where the rail covers the map and the button that opened it. */
 .rail__close {
   display: none;
   align-items: center;
-  gap: 9px;
-  align-self: flex-start;
-  padding: 9px 15px 9px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: #ffffff0a;
-  color: var(--text-dim);
-  font-size: 12.5px;
+  gap: 10px;
+  justify-self: start;
+  font-size: 10.5px;
   font-weight: 500;
-  letter-spacing: 0.03em;
-  transition: color var(--fast), border-color var(--fast);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ivory-2);
 }
 
-.rail__close span {
-  font-size: 15px;
-  line-height: 1;
-}
-
-.rail__close:hover {
-  color: var(--gold);
-  border-color: var(--gold-dim);
-}
-
-.rail__search {
-  position: relative;
+/* The count sits beside the title, or drops beneath it when the rail is
+   too narrow for both; the title itself never breaks. */
+.rail__title {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
 }
 
-.rail__search svg {
-  position: absolute;
-  left: 13px;
-  width: 15px;
-  height: 15px;
-  color: var(--text-faint);
-  pointer-events: none;
-  transition: color var(--fast);
-}
-
-.rail__search input {
-  width: 100%;
-  padding: 11px 12px 11px 36px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: #ffffff08;
-  color: var(--text);
-  font: inherit;
-  font-size: 13.5px;
-  transition: border-color var(--fast), background var(--fast);
-}
-
-.rail__search input::placeholder {
-  color: var(--text-faint);
-}
-
-.rail__search input:focus {
-  outline: none;
-  border-color: var(--gold-dim);
-  background: #ffffff0f;
-}
-
-.rail__search input:focus + svg,
-.rail__search:focus-within svg {
-  color: var(--gold);
-}
-
-.rail__filters {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
-.rail__filters select,
-.sky-select select {
-  width: 100%;
-  padding: 8px 10px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line);
-  background: #ffffff08;
-  color: var(--text-dim);
-  font: inherit;
-  font-size: 12.5px;
-  transition: border-color var(--fast);
-}
-
-.rail__filters select:focus,
-.sky-select select:focus {
-  outline: none;
-  border-color: var(--gold-dim);
-}
-
-.rail__filters option,
-.sky-select option {
-  background: var(--bg-2);
-  color: var(--text);
+.rail__title h2 {
+  font-size: 27px;
+  line-height: 1;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
 }
 
 .rail__count {
   font-size: 10px;
+  font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--text-faint);
+  white-space: nowrap;
+  color: var(--ivory-4);
+}
+
+.rail__filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .rail__list {
-  list-style: none;
-  margin: 0;
-  padding: 8px;
-  overflow-y: auto;
   flex: 1;
   min-height: 0;
-  scrollbar-width: thin;
-  scrollbar-color: var(--bg-3) transparent;
-}
-
-.rail__list::-webkit-scrollbar {
-  width: 10px;
-}
-
-.rail__list::-webkit-scrollbar-thumb {
-  background: var(--bg-3);
-  border-radius: 10px;
-  border: 3px solid var(--bg-1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 0 32px;
 }
 
 .rail-item {
+  position: relative;
   display: grid;
-  grid-template-columns: 56px 1fr;
-  gap: 13px;
-  padding: 9px;
-  border-radius: var(--radius);
+  grid-template-columns: 60px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: start;
+  padding: 15px 28px;
   cursor: pointer;
-  border: 1px solid transparent;
-  align-items: center;
-  transition: background var(--fast), border-color var(--fast);
+  transition: background-color 0.35s var(--ease);
+}
+
+.rail-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 28px;
+  right: 28px;
+  height: 1px;
+  background: var(--hair);
+  transition: opacity 0.35s var(--ease);
+}
+
+.rail-item:first-child::before,
+.rail-item:hover::before,
+.rail-item:hover + .rail-item::before,
+.rail-item.is-active::before,
+.rail-item.is-active + .rail-item::before {
+  opacity: 0;
 }
 
 .rail-item:hover {
-  background: #ffffff08;
+  background: var(--night-2);
 }
 
 .rail-item.is-active {
-  background: var(--gold-glow);
-  border-color: var(--gold-dim);
+  background: var(--night-2);
+  box-shadow: inset 2px 0 0 var(--gilt);
+}
+
+.rail-item:focus-visible {
+  outline-offset: -1px;
 }
 
 .rail-item__thumb {
-  width: 56px;
-  height: 56px;
-  border-radius: var(--radius-sm);
+  width: 60px;
+  height: 60px;
   object-fit: cover;
-  background: var(--bg-3);
-  opacity: 0;
-  transition: opacity var(--med);
-}
-
-.rail-item__thumb.is-loaded {
-  opacity: 1;
+  background: var(--night-3);
 }
 
 .rail-item__title {
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.38;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
   overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-family: var(--display);
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--ivory);
+  transition: color 0.35s var(--ease);
 }
 
 .rail-item.is-active .rail-item__title {
-  color: var(--gold-bright);
+  color: var(--gilt);
 }
 
 .rail-item__meta {
-  font-size: 11px;
-  color: var(--text-faint);
-  margin-top: 4px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex-wrap: wrap;
-  letter-spacing: 0.02em;
+  margin-top: 7px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ivory-3);
 }
 
 .rail-item__award {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  flex: none;
+  display: block;
+  margin-top: 5px;
+  font-size: 13.5px;
+  line-height: 1.2;
+}
+
+.rail-item__no {
+  padding-top: 2px;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--ivory-4);
 }
 
 .rail__empty {
-  padding: 34px 16px;
-  text-align: center;
-  color: var(--text-faint);
-  font-size: 13px;
+  padding: 40px 28px;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--ivory-3);
 }
 
-/* --- Map surface -------------------------------------------------- */
+/* --- The sky ---------------------------------------------------------- */
 
 .sky-wrap {
   position: relative;
   min-width: 0;
-  background: #000;
+  min-height: 0;
+  overflow: hidden;
+  background: #080706;
 }
 
 .sky,
@@ -257,19 +212,11 @@
 }
 
 .sky-thumbs {
-  pointer-events: none;
   z-index: 2;
-}
-
-/* A soft inner shadow so the map feels set into the page */
-.sky-vignette {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
   pointer-events: none;
-  box-shadow: inset 0 0 160px 40px #00000073;
 }
 
+/* The renderer's own furniture; the atlas provides its own instruments. */
 .sky .aladin-location,
 .sky .aladin-fov,
 .sky .aladin-logo-container,
@@ -278,7 +225,7 @@
   display: none !important;
 }
 
-/* --- Loading ------------------------------------------------------ */
+/* --- Loading ------------------------------------------------------------ */
 
 .sky-loading {
   position: absolute;
@@ -287,379 +234,479 @@
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: 18px;
-  background: var(--bg);
-  color: var(--text-faint);
-  font-size: 10.5px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  transition: opacity var(--slow);
+  gap: 22px;
+  background: #080706;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--ivory-3);
+  transition: opacity 0.9s var(--ease), visibility 0s linear 0.9s;
 }
 
 .sky-loading.is-done {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
-.sky-loading__ring {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  border-top-color: var(--gold);
-  animation: spin 1s linear infinite;
+.sky-loading__line {
+  position: relative;
+  width: 132px;
+  height: 1px;
+  overflow: hidden;
+  background: var(--hair-2);
 }
 
-@keyframes spin {
+.sky-loading__line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  background: var(--gilt);
+  animation: sky-sweep 1.8s var(--ease) infinite;
+}
+
+@keyframes sky-sweep {
+  from {
+    transform: translateX(-100%);
+  }
   to {
-    transform: rotate(360deg);
+    transform: translateX(250%);
   }
 }
 
-.sky-loading p {
-  margin: 0;
-}
-
 .sky-loading--error {
-  color: var(--rose);
-  text-transform: none;
-  letter-spacing: 0;
-  padding: 28px;
-  text-align: center;
-  max-width: 480px;
+  max-width: 30em;
+  padding: 0 32px;
+  font-size: 18px;
   line-height: 1.6;
-  font-size: 14px;
+  text-align: center;
+  color: var(--ivory-2);
 }
 
-/* --- First-run introduction ---------------------------------------- */
+/* --- Title card ----------------------------------------------------------
+   Low on the left, like the title over the opening shot of a film, so the
+   sky itself stays the first thing you see. A veil darkens only the corner
+   it sits in. */
 
 .intro {
   position: absolute;
   inset: 0;
-  z-index: 35;
-  display: grid;
-  place-items: center;
-  padding: 28px;
-  background: radial-gradient(ellipse at center, #05070ec4 0%, #05070eeb 62%, #05070e 100%);
-  backdrop-filter: blur(2px);
-  transition: opacity var(--slow), visibility var(--slow);
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(28px, 4.4vw, 72px);
+  background:
+    radial-gradient(150% 135% at 0% 100%, rgba(8, 7, 6, 0.96) 0%, rgba(8, 7, 6, 0.9) 36%, rgba(8, 7, 6, 0.55) 58%, rgba(8, 7, 6, 0.12) 76%, rgba(8, 7, 6, 0) 88%);
+  transition: opacity 1s var(--ease), visibility 0s linear 1s;
+}
+
+/* The instruments wait until the title card has gone, so the corner it
+   shares with them never carries two things at once. */
+.sky-controls,
+.sky-readout {
+  transition: opacity 0.8s var(--ease) 0.2s;
+}
+
+.intro:not(.is-gone) ~ .sky-controls,
+.intro:not(.is-gone) ~ .sky-readout {
+  opacity: 0;
+  pointer-events: none;
+  transition-delay: 0s;
 }
 
 .intro.is-gone {
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
 }
 
-.intro__panel {
-  text-align: center;
-  max-width: 560px;
-  animation: intro-rise 900ms var(--ease) both;
+.intro__card {
+  max-width: 720px;
+  transition: transform 1s var(--ease);
 }
 
-@keyframes intro-rise {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
+.intro.is-gone .intro__card {
+  transform: translateY(18px);
 }
 
-.intro__lockup {
-  width: min(340px, 76vw);
-  margin: 0 auto 26px;
-  color: var(--text);
+.intro__kicker {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gilt);
+}
+
+.intro__title {
+  margin-top: 20px;
+  font-size: clamp(2.75rem, 4.3vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+}
+
+.intro__title em {
+  display: block;
+  font-style: italic;
+  color: var(--gilt);
 }
 
 .intro__lede {
-  color: var(--text-dim);
+  max-width: 30em;
+  margin-top: 24px;
   font-size: 16px;
   line-height: 1.7;
-  margin: 0 auto 26px;
-  max-width: 46ch;
+  color: var(--ivory-2);
 }
 
-.intro__stats {
+.intro__figures {
+  margin-top: 34px;
+}
+
+.intro__go {
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
-  gap: 0;
-  margin-bottom: 30px;
-}
-
-.intro__stat {
-  padding: 0 22px;
-  border-left: 1px solid var(--line);
-}
-
-.intro__stat:first-child {
-  border-left: none;
-}
-
-.intro__stat b {
-  display: block;
-  font-family: var(--serif);
-  font-size: 30px;
-  font-weight: 600;
-  color: var(--gold);
-  line-height: 1;
-}
-
-.intro__stat span {
-  display: block;
-  font-size: 9.5px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--text-faint);
-  margin-top: 8px;
+  align-items: center;
+  gap: 18px 28px;
+  margin-top: 38px;
 }
 
 .intro__hint {
-  margin: 20px 0 0;
-  font-size: 11.5px;
-  letter-spacing: 0.1em;
-  color: var(--text-faint);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ivory-4);
 }
 
-/* --- Floating controls -------------------------------------------- */
+.intro__hint--coarse {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .intro__hint--fine {
+    display: none;
+  }
+
+  .intro__hint--coarse {
+    display: inline;
+  }
+}
+
+/* The card arrives in three quiet steps on the first paint only. */
+@media (prefers-reduced-motion: no-preference) {
+  .intro__kicker,
+  .intro__title,
+  .intro__lede,
+  .intro__figures,
+  .intro__go {
+    animation: intro-in 1.2s var(--ease-out) both;
+  }
+
+  .intro__title {
+    animation-delay: 0.12s;
+  }
+
+  .intro__lede {
+    animation-delay: 0.3s;
+  }
+
+  .intro__figures {
+    animation-delay: 0.42s;
+  }
+
+  .intro__go {
+    animation-delay: 0.54s;
+  }
+
+  /* Held while the sky is still loading, so the card rises as the loader
+     lifts rather than unseen behind it. */
+  .sky-wrap:has(.sky-loading:not(.is-done)) .intro__card > * {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- Instruments -------------------------------------------------------- */
 
 .sky-controls {
   position: absolute;
-  left: 18px;
-  bottom: 18px;
+  left: 24px;
+  bottom: 24px;
   z-index: 10;
   display: flex;
-  flex-direction: column;
-  gap: 9px;
-  align-items: flex-start;
+  align-items: flex-end;
+  gap: 8px;
 }
 
 .sky-controls__group {
   display: flex;
-  gap: 6px;
-}
-
-.sky-btn,
-.sky-panel > summary {
-  background: #070b13cc;
-  backdrop-filter: blur(16px) saturate(140%);
-  border: 1px solid var(--line);
-  color: var(--text-dim);
-  border-radius: var(--radius-sm);
-  font-size: 13px;
-  transition: color var(--fast), border-color var(--fast), background var(--fast);
 }
 
 .sky-btn {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  font-size: 16px;
-}
-
-.sky-btn--wide {
-  width: auto;
-  padding: 0 15px;
-  font-size: 12px;
-  letter-spacing: 0.05em;
-}
-
-.sky-btn:hover,
-.sky-panel > summary:hover {
-  color: var(--gold);
-  border-color: var(--gold-dim);
-  background: #0a0f1ae6;
-}
-
-.sky-panel > summary {
-  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 16px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ivory-2);
+  background: rgba(11, 10, 9, 0.86);
+  border: 1px solid var(--hair-2);
   cursor: pointer;
-  padding: 9px 15px;
-  display: inline-block;
-  user-select: none;
-  letter-spacing: 0.05em;
-  font-size: 12px;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+  list-style: none;
 }
 
-.sky-panel > summary::-webkit-details-marker {
+.sky-btn::-webkit-details-marker {
   display: none;
 }
 
-.sky-panel[open] > summary {
-  color: var(--gold);
-  border-color: var(--gold-dim);
+.sky-btn:hover {
+  color: var(--ivory);
+  border-color: var(--hair-3);
+}
+
+.sky-btn--icon {
+  width: 40px;
+  padding: 0;
+}
+
+.sky-btn--icon svg {
+  width: 11px;
+  height: 11px;
+}
+
+.sky-controls__group .sky-btn + .sky-btn {
+  border-left: 0;
+}
+
+.sky-panel {
+  position: relative;
+}
+
+.sky-panel[open] > .sky-btn {
+  color: var(--night);
+  background: var(--ivory);
+  border-color: var(--ivory);
 }
 
 .sky-panel__body {
-  margin-top: 8px;
-  padding: 15px;
-  width: 244px;
-  background: #070b13f2;
-  backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-  animation: panel-in 260ms var(--ease) both;
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  width: 300px;
+  max-height: calc(100vh - var(--nav-h) - 120px);
+  overflow-y: auto;
+  padding: 22px 22px 24px;
+  background: var(--night-1);
+  border: 1px solid var(--hair-2);
 }
 
-@keyframes panel-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
+.sky-panel__h {
+  margin: 0 0 6px;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ivory);
 }
 
-.sky-panel__body hr {
-  border: none;
-  border-top: 1px solid var(--line-soft);
-  margin: 3px 0;
-  width: 100%;
+.sky-panel__h + .sky-toggle {
+  margin-top: 4px;
+}
+
+.sky-toggle + .sky-panel__h {
+  margin-top: 22px;
 }
 
 .sky-toggle {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 12.5px;
-  color: var(--text-dim);
+  gap: 12px;
+  padding: 7px 0;
+  font-size: 14px;
+  color: var(--ivory-2);
   cursor: pointer;
-  transition: color var(--fast);
-}
-
-.sky-toggle input {
-  accent-color: var(--gold);
-  width: 14px;
-  height: 14px;
-  cursor: pointer;
+  transition: color 0.3s var(--ease);
 }
 
 .sky-toggle:hover {
-  color: var(--text);
+  color: var(--ivory);
 }
 
-.sky-select {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 9.5px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--text-faint);
+.sky-toggle input {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border: 1px solid var(--hair-3);
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  transition: border-color 0.3s var(--ease);
 }
 
-/* --- Readout ------------------------------------------------------- */
+.sky-toggle input::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--gilt);
+  transform: scale(0);
+  transition: transform 0.3s var(--ease);
+}
+
+.sky-toggle input:checked {
+  border-color: var(--gilt);
+}
+
+.sky-toggle input:checked::after {
+  transform: scale(1);
+}
+
+.sky-panel__field {
+  margin-top: 22px;
+}
+
+.sky-panel__field select {
+  font-size: 14px;
+}
+
+/* --- Coordinates ---------------------------------------------------------- */
 
 .sky-readout {
   position: absolute;
-  right: 18px;
-  bottom: 18px;
+  right: 24px;
+  bottom: 24px;
   z-index: 10;
   display: flex;
-  gap: 16px;
-  padding: 9px 15px;
-  font-size: 11.5px;
-  color: var(--text-dim);
-  background: #070b13cc;
-  backdrop-filter: blur(16px) saturate(140%);
-  border: 1px solid var(--line);
-  border-radius: 999px;
+  align-items: center;
+  gap: 22px;
+  height: 40px;
+  padding: 0 18px;
+  font-size: 12px;
+  color: var(--ivory-2);
+  font-variant-numeric: tabular-nums;
+  background: rgba(11, 10, 9, 0.86);
+  border: 1px solid var(--hair-2);
+  pointer-events: none;
 }
 
-.sky-readout span::before {
-  content: attr(data-k);
-  color: var(--text-faint);
-  margin-right: 7px;
-  font-size: 9px;
-  letter-spacing: 0.16em;
+.sky-readout > span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 9px;
+  white-space: nowrap;
 }
 
-/* --- Hover card ---------------------------------------------------- */
+.sky-readout b {
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ivory-4);
+}
+
+/* --- Preview card ----------------------------------------------------------- */
 
 .sky-tip {
   position: absolute;
   z-index: 15;
-  pointer-events: none;
   display: flex;
-  gap: 12px;
   align-items: center;
-  padding: 9px;
+  gap: 14px;
   max-width: 320px;
-  background: #070b13f2;
-  backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid var(--gold-dim);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  animation: tip-in 200ms var(--ease) both;
-}
-
-/* The display above outranks the browser's own [hidden] rule, so without
-   this the card stays painted whenever the script hides it. */
-.sky-tip[hidden] {
-  display: none;
-}
-
-@keyframes tip-in {
-  from {
-    opacity: 0;
-    transform: scale(0.97);
-  }
+  padding: 10px 16px 10px 10px;
+  background: var(--night-1);
+  border: 1px solid var(--hair-2);
+  pointer-events: none;
 }
 
 .sky-tip img {
-  width: 56px;
-  height: 56px;
-  border-radius: var(--radius-sm);
-  object-fit: cover;
   flex: none;
-  background: var(--bg-3);
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+  background: var(--night-3);
 }
 
 .sky-tip__text {
+  display: grid;
+  gap: 6px;
   min-width: 0;
 }
 
-.sky-tip__cta {
-  display: none;
-  color: var(--gold);
-  font-size: 11px;
-  letter-spacing: 0.08em;
+.sky-tip__text strong {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.25;
+  color: var(--ivory);
+}
+
+.sky-tip__text span {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  margin-top: 5px;
+  color: var(--ivory-3);
+}
+
+.sky-tip .sky-tip__cta {
+  display: none;
+  color: var(--gilt);
 }
 
 .sky-tip__close {
   display: none;
-  width: 30px;
-  height: 30px;
   flex: none;
   align-self: flex-start;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  color: var(--text-dim);
-  font-size: 17px;
-  line-height: 1;
   place-items: center;
+  width: 34px;
+  height: 34px;
+  color: var(--ivory-3);
+  border: 1px solid var(--hair-2);
+}
+
+.sky-tip__close svg {
+  width: 11px;
+  height: 11px;
 }
 
 /* Raised by a tap rather than trailing a cursor: pinned to the bottom of the
    map, and interactive so it can be opened or dismissed. */
 .sky-tip.is-pinned {
-  pointer-events: auto;
   left: 14px;
   right: 14px;
   bottom: 14px;
   top: auto;
+  z-index: 18;
   max-width: none;
   padding: 12px;
   cursor: pointer;
-  z-index: 18;
+  pointer-events: auto;
 }
 
 .sky-tip.is-pinned img {
-  width: 62px;
-  height: 62px;
+  width: 64px;
+  height: 64px;
 }
 
 .sky-tip.is-pinned .sky-tip__text {
@@ -674,102 +721,154 @@
   display: grid;
 }
 
-.sky-tip.is-pinned .sky-tip__close:hover {
-  color: var(--text);
-  border-color: var(--text-faint);
-}
-
-.sky-tip strong {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.32;
-}
-
-.sky-tip span {
-  display: block;
-  font-size: 11px;
-  color: var(--text-faint);
-  margin-top: 3px;
-  letter-spacing: 0.03em;
-}
-
-/* --- Rail toggle (small screens) ----------------------------------- */
+/* --- Opening the collection on small screens ---------------------------- */
 
 .rail-toggle {
-  display: none;
   position: absolute;
-  top: 18px;
-  left: 18px;
+  top: 16px;
+  left: 16px;
   z-index: 12;
-  width: 38px;
-  height: 38px;
-  flex-direction: column;
-  justify-content: center;
+  display: none;
   align-items: center;
-  gap: 4px;
-  background: #070b13cc;
-  backdrop-filter: blur(16px);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
+  gap: 12px;
+  height: 40px;
+  padding: 0 16px 0 14px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  background: rgba(11, 10, 9, 0.86);
+  border: 1px solid var(--hair-2);
 }
 
-.rail-toggle span {
-  display: block;
-  width: 15px;
+.rail-toggle__icon {
+  position: relative;
+  width: 16px;
+  height: 9px;
+  border-top: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+}
+
+.rail-toggle__icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 5px;
+  top: 3px;
   height: 1px;
-  background: var(--text-dim);
+  background: currentColor;
+}
+
+/* --- Narrow screens ---------------------------------------------------------- */
+
+@media (max-width: 1180px) {
+  .atlas {
+    grid-template-columns: 320px minmax(0, 1fr);
+  }
+
+  .rail__head {
+    padding: 24px 22px 20px;
+  }
+
+  .rail-item {
+    padding: 14px 22px;
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    gap: 14px;
+  }
+
+  .rail-item::before {
+    left: 22px;
+    right: 22px;
+  }
+
+  .rail-item__thumb {
+    width: 52px;
+    height: 52px;
+  }
 }
 
 @media (max-width: 980px) {
   .atlas {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .rail {
     position: absolute;
-    inset: 0 auto 0 0;
-    width: min(336px, 86vw);
-    transform: translateX(-100%);
-    transition: transform var(--med);
-    box-shadow: var(--shadow);
+    top: var(--nav-h);
+    left: 0;
+    bottom: 0;
+    width: min(400px, 100%);
+    border-right: 1px solid var(--hair-2);
+    transform: translateX(-102%);
+    visibility: hidden;
+    transition:
+      transform 0.6s var(--ease-out),
+      visibility 0s linear 0.6s;
   }
 
   .rail.is-open {
     transform: none;
-  }
-
-  .rail-toggle {
-    display: flex;
+    visibility: visible;
+    transition:
+      transform 0.6s var(--ease-out),
+      visibility 0s linear 0s;
   }
 
   .rail__close {
     display: inline-flex;
   }
 
-  /* The bottom strip belongs to the zoom and layer controls on a narrow
-     screen, and the readout was sitting on top of them. Move it to the top
-     right, clear of both the controls and the rail toggle. */
+  .rail-toggle {
+    display: inline-flex;
+  }
+
+  .intro {
+    background: linear-gradient(to top, rgba(8, 7, 6, 0.96) 0%, rgba(8, 7, 6, 0.86) 46%, rgba(8, 7, 6, 0.2) 78%, rgba(8, 7, 6, 0) 100%);
+  }
+}
+
+@media (max-width: 640px) {
+  .intro {
+    padding: 22px 22px 88px;
+  }
+
+  .intro__title {
+    font-size: clamp(2.5rem, 11vw, 3.4rem);
+  }
+
+  .intro__lede {
+    font-size: 15px;
+    margin-top: 20px;
+  }
+
+  .intro__figures {
+    margin-top: 28px;
+  }
+
+  .intro__go {
+    margin-top: 30px;
+  }
+
+  .sky-controls {
+    left: 14px;
+    bottom: 14px;
+  }
+
   .sky-readout {
-    top: 18px;
     right: 14px;
-    bottom: auto;
-    font-size: 10px;
-    gap: 9px;
-    padding: 6px 11px;
+    bottom: 68px;
+    height: 34px;
+    gap: 14px;
+    padding: 0 12px;
+    font-size: 11px;
   }
 
-  .sky-readout span::before {
-    margin-right: 4px;
-    font-size: 8.5px;
-    letter-spacing: 0.08em;
+  .sky-readout__fov {
+    display: none !important;
   }
 
-  .intro__stat {
-    padding: 0 14px;
-  }
-
-  .intro__stat b {
-    font-size: 24px;
+  .sky-panel__body {
+    width: min(300px, calc(100vw - 28px));
   }
 }

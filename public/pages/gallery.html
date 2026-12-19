@@ -6,7 +6,7 @@
     <title>Gallery · AstraPharma</title>
     <meta
       name="description"
-      content="Every published astrophotograph by Ali Alobaidly, with full acquisition details."
+      content="Every published astrophotograph by Ali Alobaidly, numbered and filed with its full acquisition record."
     />
     <!-- social:start -->
     <link rel="canonical" href="https://astrapharmaq8.com/pages/gallery.html" />
@@ -14,60 +14,89 @@
     <meta property="og:site_name" content="AstraPharma" />
     <meta property="og:url" content="https://astrapharmaq8.com/pages/gallery.html" />
     <meta property="og:title" content="Gallery · AstraPharma" />
-    <meta property="og:description" content="Every published astrophotograph by Ali Alobaidly, with full acquisition details." />
+    <meta property="og:description" content="Every published astrophotograph by Ali Alobaidly, numbered and filed with its full acquisition record." />
     <meta property="og:image" content="https://astrapharmaq8.com/assets/share-card.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="The Lagoon and Trifid nebulae, photographed by Ali Alobaidly" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Gallery · AstraPharma" />
-    <meta name="twitter:description" content="Every published astrophotograph by Ali Alobaidly, with full acquisition details." />
+    <meta name="twitter:description" content="Every published astrophotograph by Ali Alobaidly, numbered and filed with its full acquisition record." />
     <meta name="twitter:image" content="https://astrapharmaq8.com/assets/share-card.jpg" />
     <!-- social:end -->
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0b0a09" />
+    <link rel="preload" href="../assets/fonts/bodoni-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../css/fonts.css" />
     <link rel="stylesheet" href="../css/base.css" />
     <link rel="stylesheet" href="../css/gallery.css" />
   </head>
-  <body>
+  <body class="page-gallery">
     <header data-nav></header>
 
-    <main class="page page--wide">
-      <header class="section-head" data-reveal>
-        <p class="eyebrow">The complete collection</p>
-        <h1>Gallery</h1>
-        <div class="rule"></div>
-        <p id="gallery-lede">Loading the collection…</p>
-      </header>
+    <main>
+      <div class="wrap">
+        <header class="page-head page-head--stacked">
+          <h1 class="page-head__title">The Collection</h1>
+          <div class="page-head__aside">
+            <p class="lede" id="gallery-lede">
+              Every photograph published to date. Each one opens on its full record:
+              where it sits in the sky, the filters that built it, and the nights it
+              was gathered over.
+            </p>
+            <div class="figures" id="gallery-figures"></div>
+          </div>
+        </header>
 
-      <div class="gallery__toolbar" data-reveal>
-        <div class="gallery__search">
-          <svg viewBox="0 0 16 16" aria-hidden="true">
-            <circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6" />
-            <path d="M11 11l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-          </svg>
-          <input id="search" type="search" placeholder="Search targets, gear, constellations…" aria-label="Search images" />
+        <div class="filters" role="search">
+          <label class="field filters__search">
+            <span>Search</span>
+            <input
+              id="search"
+              type="search"
+              placeholder="Target, equipment, constellation"
+              autocomplete="off"
+            />
+          </label>
+          <label class="field">
+            <span>Constellation</span>
+            <select id="filter-constellation">
+              <option value="">All</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Recognition</span>
+            <select id="filter-award">
+              <option value="">Any</option>
+              <option value="iotd">Image of the Day</option>
+              <option value="tp">Top Pick</option>
+              <option value="tpn">Top Pick nomination</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Order</span>
+            <select id="sort">
+              <option value="published">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="integration">Longest integration</option>
+              <option value="likes">Most liked</option>
+              <option value="title">Title</option>
+            </select>
+          </label>
         </div>
-        <select id="filter-constellation" aria-label="Filter by constellation">
-          <option value="">All constellations</option>
-        </select>
-        <select id="filter-award" aria-label="Filter by award">
-          <option value="">Any recognition</option>
-          <option value="iotd">Image of the Day</option>
-          <option value="tp">Top Pick</option>
-          <option value="tpn">Top Pick nomination</option>
-        </select>
-        <select id="sort" aria-label="Sort images">
-          <option value="published">Newest first</option>
-          <option value="oldest">Oldest first</option>
-          <option value="integration">Most integration</option>
-          <option value="likes">Most liked</option>
-          <option value="title">Title A to Z</option>
-        </select>
-      </div>
 
-      <p class="gallery__count" id="count"></p>
-      <div class="gallery__grid" id="grid"></div>
+        <div class="filters__bar">
+          <p class="count" id="count" aria-live="polite"></p>
+          <div class="switch" role="group" aria-label="How to show the collection">
+            <button type="button" data-view="gallery" aria-pressed="true">Gallery</button>
+            <button type="button" data-view="index" aria-pressed="false">Index</button>
+          </div>
+        </div>
+
+        <div class="works" id="grid"></div>
+        <div class="index-wrap" id="ledger" hidden></div>
+      </div>
     </main>
 
     <footer data-footer></footer>
