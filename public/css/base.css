@@ -927,6 +927,7 @@ body.menu-open {
   color: var(--ivory-3);
 }
 
+.award--apy,
 .award--apod,
 .award--iotd {
   color: var(--gilt);
@@ -1120,6 +1121,7 @@ body.menu-open {
 }
 
 .drawer__tags .is-award {
+  white-space: normal;
   color: var(--gilt);
 }
 

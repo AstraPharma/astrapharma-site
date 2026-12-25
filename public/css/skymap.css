@@ -174,6 +174,8 @@ body.app {
   margin-top: 5px;
   font-size: 13.5px;
   line-height: 1.2;
+  white-space: normal;
+  text-wrap: balance;
 }
 
 .rail-item__no {
@@ -296,8 +298,11 @@ body.app {
   z-index: 30;
   display: flex;
   align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
   padding: clamp(28px, 4.4vw, 72px);
   background:
+    radial-gradient(56% 62% at 100% 100%, rgba(8, 7, 6, 0.84) 0%, rgba(8, 7, 6, 0.62) 42%, rgba(8, 7, 6, 0) 100%),
     radial-gradient(150% 135% at 0% 100%, rgba(8, 7, 6, 0.96) 0%, rgba(8, 7, 6, 0.9) 36%, rgba(8, 7, 6, 0.55) 58%, rgba(8, 7, 6, 0.12) 76%, rgba(8, 7, 6, 0) 88%);
   transition: opacity 1s var(--ease), visibility 0s linear 1s;
 }
@@ -324,10 +329,15 @@ body.app {
 
 .intro__card {
   max-width: 720px;
+}
+
+.intro__card,
+.intro__honour {
   transition: transform 1s var(--ease);
 }
 
-.intro.is-gone .intro__card {
+.intro.is-gone .intro__card,
+.intro.is-gone .intro__honour {
   transform: translateY(18px);
 }
 
@@ -394,13 +404,116 @@ body.app {
   }
 }
 
-/* The card arrives in three quiet steps on the first paint only. */
+/* The Greenwich title, across from the card and low on the right, the way a
+   credit sits on a film poster. Where there is no room for the two side by
+   side it becomes one line above the title and takes the kicker's place. */
+.intro__honour {
+  display: grid;
+  flex: none;
+  justify-items: end;
+  max-width: 300px;
+  text-align: right;
+}
+
+.intro__honour[hidden] {
+  display: none;
+}
+
+.intro__honour-title {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 26px;
+  line-height: 1.18;
+  color: var(--gilt);
+  text-wrap: balance;
+}
+
+.intro__honour-text {
+  margin-top: 14px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ivory-2);
+  text-wrap: balance;
+}
+
+.intro__honour-link {
+  margin-top: 20px;
+}
+
+.intro__honour:hover .intro__honour-link {
+  color: var(--gilt);
+  border-color: var(--gilt);
+}
+
+.intro__honour:hover .intro__honour-link::after {
+  transform: translateX(4px);
+}
+
+@media (max-width: 1340px) {
+  .intro {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 18px;
+  }
+
+  .intro__honour {
+    order: -1;
+    justify-items: start;
+    max-width: none;
+    text-align: left;
+  }
+
+  .intro__honour-title {
+    font-size: 19px;
+  }
+
+  .intro__honour-title::after {
+    content: '→';
+    margin-left: 0.5em;
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 0.8em;
+  }
+
+  .intro__honour-text,
+  .intro__honour-link {
+    display: none;
+  }
+
+  .intro:has(.intro__honour:not([hidden])) .intro__kicker {
+    display: none;
+  }
+
+  .intro:has(.intro__honour:not([hidden])) .intro__title {
+    margin-top: 0;
+  }
+}
+
+/* A phone on its side has room for the title and the way in, and no more. */
+@media (max-height: 560px) {
+  .intro__lede,
+  .intro__figures {
+    display: none;
+  }
+
+  .intro .intro__title {
+    font-size: 2.4rem;
+  }
+
+  .intro .intro__go {
+    margin-top: 24px;
+  }
+}
+
+/* The card arrives in quiet steps on the first paint only. */
 @media (prefers-reduced-motion: no-preference) {
   .intro__kicker,
   .intro__title,
   .intro__lede,
   .intro__figures,
-  .intro__go {
+  .intro__go,
+  .intro__honour {
     animation: intro-in 1.2s var(--ease-out) both;
   }
 
@@ -420,9 +533,14 @@ body.app {
     animation-delay: 0.54s;
   }
 
+  .intro__honour {
+    animation-delay: 0.7s;
+  }
+
   /* Held while the sky is still loading, so the card rises as the loader
      lifts rather than unseen behind it. */
-  .sky-wrap:has(.sky-loading:not(.is-done)) .intro__card > * {
+  .sky-wrap:has(.sky-loading:not(.is-done)) .intro__card > *,
+  .sky-wrap:has(.sky-loading:not(.is-done)) .intro__honour {
     animation-play-state: paused;
   }
 }

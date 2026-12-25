@@ -161,6 +161,7 @@
   margin-top: 7px;
   font-size: 15px;
   line-height: 1.3;
+  white-space: normal;
 }
 
 /* --- Nothing found ---------------------------------------------------------- */
@@ -302,7 +303,11 @@
 }
 
 .index .award {
+  display: inline-block;
+  max-width: 13em;
   font-size: 15px;
+  line-height: 1.3;
+  white-space: normal;
 }
 
 .index__none {

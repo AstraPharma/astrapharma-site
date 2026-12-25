@@ -106,6 +106,11 @@ That re-reads every image from AstroBin's public API and rewrites the
 catalogue: titles, descriptions, plate solves, equipment, integration times,
 locations, view and like counts. All three pages pick it up on reload.
 
+A photograph that is deleted on AstroBin and submitted again comes back under a
+new hash, so swap the old one in the list for the new one. If any image cannot
+be read after a few tries, the script says which and leaves the catalogue as it
+was, so a bad connection can never quietly drop a photograph from the site.
+
 **Videos, bio and links.** These live in `data/channel.json` and are edited by
 hand. The video list and bio were taken from the channel; to refresh them, edit
 that file.
@@ -113,9 +118,13 @@ that file.
 **Recognition earned outside AstroBin**, such as a NASA APOD, a magazine feature
 or a competition, cannot be harvested, so it is declared in the `EXTERNAL_FEATURES`
 map at the top of `scripts/harvest.mjs`, keyed by image hash. Entries there
-survive every re-harvest. The M106 image already has its APOD entry; add
-another the same way and it appears automatically under the photograph in the
+survive every re-harvest. Two kinds are understood. `apod` is a NASA Astronomy
+Picture of the Day, which M106 has: it appears under the photograph in the
 gallery, as a panel in its record, and among the honours on the About page.
+`apy` is the overall title of Astronomy Photographer of the Year, which the Shark
+Nebula won in 2026. It outranks everything else, and it also leads the
+Recognition section on the About page and is credited on the opening view of the
+atlas. The wording in all of those places comes from that one entry.
 
 ## Collaborations and credit
 
@@ -177,6 +186,12 @@ its own; `js/skymap.js` holds that clear colour at the page's near black, so
 the sky sits in the room rather than on a grey card. Mellinger's panorama is
 the default wide view, and the Gaia map built for this site stands behind it
 (see the surveys section below).
+
+The opening view always covers its window. The whole sky is an oval, so showing
+all of it leaves black around the edges; `coveringFov` works out, from the shape
+of the window alone, the widest field that leaves none. It keeps to that until
+the visitor steps in, through any resizing or turning of a phone. The "Whole
+sky" button still pulls all the way back to the full oval.
 
 ### The gallery
 
@@ -300,12 +315,19 @@ the picker is itself the test, and the wide view falls back to our own map
 exactly when the original cannot be served.
 
 So the atlas uses two layers. "Sharpen when zoomed in" is on by default: the
-view starts on the wide map and swaps to DSS2 once the field drops below 3
-degrees, swapping back above 4.5. The swap is held back on purpose. Flying to
-one of the photographs lands near 4 degrees, and the wide colour is wanted
-there, so DSS2 only takes over once you zoom past the frame itself. The two
-thresholds differ so a slow zoom cannot flicker between them. Choosing any
-survey by hand turns the swapping off and keeps your choice.
+view starts on the wide map, DSS2 fades in over it once the field drops below 6
+degrees, and it fades away again above 8. By 6 degrees the wide map is stretched
+to about twice its own resolution and its dark sky has washed out to grey, while
+most of the photographs land near 4, so flying to one arrives on a sky as crisp
+as it is. The two limits differ so a slow zoom cannot flicker between them; both
+are constants at the top of `js/skymap.js`. Choosing any survey by hand turns the
+sharpening off and keeps your choice.
+
+DSS2 is laid over the wide map rather than swapped for it, and stays unseen until
+its tiles have actually come. Either shortcut blacks out the sky for as long as
+the survey's server takes to answer, which can be several seconds. Once it has
+faded away it is taken off again, because a layer nobody can see still downloads
+its tiles.
 
 #### Rebuilding the sky map
 

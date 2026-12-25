@@ -5,11 +5,13 @@
    --------------------------------------------------------------- */
 
 import {
+  apodFeature,
   formatCount,
   formatHours,
   loadCatalogue,
   loadSkyLines,
   searchIndex,
+  prizeFeature,
   topAward,
 } from './data.js';
 import { openDetail, setConstellationNames, setLocateHandler } from './detail.js';
@@ -30,6 +32,8 @@ const SORTS = {
 };
 
 const AWARD_MATCH = {
+  apy: (i) => !!prizeFeature(i),
+  apod: (i) => !!apodFeature(i),
   iotd: (i) => i.awards.isIotd,
   tp: (i) => i.awards.isTopPick,
   tpn: (i) => i.awards.isTopPickNomination,

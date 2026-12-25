@@ -4,7 +4,7 @@
    Ali's own words, taken from the channel data.
    --------------------------------------------------------------- */
 
-import { loadCatalogue, loadChannel } from './data.js';
+import { apodFeature, loadCatalogue, loadChannel, prizeFeature } from './data.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -154,12 +154,45 @@ async function main() {
     ? `In all, AstroBin’s editors have given the collection ${listSentence(awards)}.`
     : '';
 
-  // The two honours that deserve more than a line in a paragraph: a NASA
+  // Astronomy Photographer of the Year leads, on its own and at full size.
+  const prized = catalogue.images.find(prizeFeature);
+  if (prized) {
+    const prize = prizeFeature(prized);
+    const { hd, qhd, regular } = prized.thumbnails;
+    const hours = Math.floor(prized.acquisitions.totalHours);
+    const [award, year] = [prize.label.slice(0, -5), prize.label.slice(-4)];
+    $('prize').innerHTML = `<article class="prize">
+        <a class="prize__frame" href="gallery.html#${esc(prized.hash)}">
+          <img class="fade-in" src="${esc(hd)}"
+               srcset="${esc(regular)} 620w, ${esc(hd)} 1824w, ${esc(qhd)} 2560w"
+               sizes="(max-width: 900px) 84vw, 50vw"
+               width="${prized.width}" height="${prized.height}"
+               alt="${esc(prized.title)}" onload="this.classList.add('is-loaded')">
+        </a>
+        <div class="prize__text">
+          <p class="prize__host">${esc(prize.host)}</p>
+          <h3 class="prize__title">${esc(award)} <em>${esc(year)}</em></h3>
+          <p class="prize__first">${esc(prize.note)}</p>
+          <p class="prize__about">
+            ${esc(prize.title)} shows the Shark Nebula, a cloud of dark dust in Cepheus,
+            gathered over more than ${hours} hours from the desert at Al Salmy. Greenwich
+            named it overall winner on ${esc(longDate(prize.date))}, the competition’s
+            eighteenth year.
+          </p>
+          <p class="prize__links">
+            <a class="arrow-link arrow-link--out" href="${esc(prize.url)}" target="_blank" rel="noopener">See it at Greenwich</a>
+            <a class="arrow-link arrow-link--out" href="${esc(prize.story)}" target="_blank" rel="noopener">How it was made</a>
+          </p>
+        </div>
+      </article>`;
+  }
+
+  // Then the honours that deserve more than a line in a paragraph: a NASA
   // Astronomy Picture of the Day, and an AstroBin Image of the Day.
   const honours = [];
 
   for (const image of catalogue.images) {
-    const apod = (image.features ?? []).find((f) => f.kind === 'apod');
+    const apod = apodFeature(image);
     if (!apod) continue;
     honours.push({
       image,

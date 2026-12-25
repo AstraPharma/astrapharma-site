@@ -9,10 +9,10 @@ const USERNAME = 'AstraPharma';
 const API = 'https://app.astrobin.com/api/v2';
 
 const HASHES = [
-  'vn6x1s', 'nl7jq7', 'ccrvvz', 'ipxy4b', 'llf5b4', 'n1kabk', 'k8i4z0', 'xt2sxl', '43yjix',
-  'bimae5', 'jbqy1w', '1bbokr', 'b6xo1i', '9rkrm2', 'ji0kku', '6khp7e', 'qmwee8', '2r7t0c',
-  'luspyq', '3em1tm', '27ch1a', 'mijfud', '6p3r82', '85qrul', '914zv6', 'y00o5f', 'h4oack',
-  'fxf9s5', '6kpy1d', '244jac', 'de3hde', 'lydor6', 'w20wbw', 's3yz0f', 'n8wo8z', 'e13rgk',
+  't4gpyv', 'iiq329', 'vn6x1s', 'nl7jq7', 'ccrvvz', 'ipxy4b', 'llf5b4', 'n1kabk', 'k8i4z0',
+  'xt2sxl', '43yjix', 'bimae5', 'jbqy1w', '1bbokr', 'b6xo1i', '9rkrm2', 'ji0kku', '6khp7e',
+  'qmwee8', '2r7t0c', 'luspyq', '3em1tm', '27ch1a', '6p3r82', '85qrul', '914zv6', 'y00o5f',
+  'h4oack', 'fxf9s5', '6kpy1d', 'de3hde', 'lydor6', 'w20wbw', 's3yz0f', 'n8wo8z', 'e13rgk',
   '8p3sfo', '2v3p21', '6ge38l', 'a00gvk', 's8r1qg', 's645dl', 'u5f1gz', 'apo951',
 ];
 
@@ -38,6 +38,19 @@ const LOCATION_OVERRIDES = {
 // Recognition earned outside AstroBin, which the API knows nothing about.
 // Kept here so it survives every re-harvest — add new entries as they happen.
 const EXTERNAL_FEATURES = {
+  qmwee8: [
+    {
+      kind: 'apy',
+      short: 'Astronomy Photographer of the Year',
+      label: 'Astronomy Photographer of the Year 2026',
+      host: 'Royal Observatory Greenwich',
+      title: 'The Quiet Predator',
+      note: 'The first person from the Middle East to win the title.',
+      date: '2026-09-17',
+      url: 'https://www.rmg.co.uk/whats-on/astronomy-photographer-year/galleries/overall-winners-2026',
+      story: 'https://www.rmg.co.uk/stories/space-astronomy/photographing-deep-space-shark-kuwait-desert',
+    },
+  ],
   w20wbw: [
     {
       kind: 'apod',
@@ -89,10 +102,21 @@ const splitObjects = (text) => {
   return clean(parts);
 };
 
-async function getJson(url) {
-  const res = await fetch(url, { headers: { Accept: 'application/json' } });
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
-  return res.json();
+// AstroBin is asked for a few images at a time: quicker than one by one,
+// without leaning on it. A request that fails is tried again after a pause.
+const AT_ONCE = 4;
+const TRIES = 4;
+
+async function getJson(url, attempt = 1) {
+  try {
+    const res = await fetch(url, { headers: { Accept: 'application/json' } });
+    if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
+    return await res.json();
+  } catch (err) {
+    if (attempt >= TRIES) throw err;
+    await new Promise((r) => setTimeout(r, 1000 * 2 ** attempt));
+    return getJson(url, attempt + 1);
+  }
 }
 
 const thumbUrl = (thumbs, alias) => thumbs?.find((t) => t.alias === alias)?.url ?? null;
@@ -335,18 +359,32 @@ function site(location) {
 
 async function main() {
   const images = [];
-  for (const [i, hash] of HASHES.entries()) {
-    process.stdout.write(`[${i + 1}/${HASHES.length}] ${hash} `);
-    try {
-      const payload = await getJson(`${API}/images/image/?hash=${hash}`);
-      const image = payload.results?.[0];
-      if (!image) throw new Error('no result');
-      images.push(slim(image));
-      console.log(`ok  ${image.title}`);
-    } catch (err) {
-      console.log(`FAILED  ${err.message}`);
-    }
-    await new Promise((r) => setTimeout(r, 250));
+  const failed = [];
+  for (let from = 0; from < HASHES.length; from += AT_ONCE) {
+    await Promise.all(
+      HASHES.slice(from, from + AT_ONCE).map(async (hash, i) => {
+        const place = `[${from + i + 1}/${HASHES.length}] ${hash}`;
+        try {
+          const payload = await getJson(`${API}/images/image/?hash=${hash}`);
+          const image = payload.results?.[0];
+          if (!image) throw new Error('no result');
+          images.push(slim(image));
+          console.log(`${place} ok  ${image.title}`);
+        } catch (err) {
+          failed.push(hash);
+          console.log(`${place} FAILED  ${err.message}`);
+        }
+      }),
+    );
+  }
+
+  // Writing now would quietly drop these photographs from the site, so the old
+  // catalogue is left alone instead.
+  if (failed.length) {
+    console.error(`\nNothing was written. AstroBin did not return: ${failed.join(', ')}`);
+    console.error('Try again in a moment. If one was deleted there, take it out of HASHES.');
+    process.exitCode = 1;
+    return;
   }
 
   images.sort((a, b) => (b.published ?? '').localeCompare(a.published ?? ''));

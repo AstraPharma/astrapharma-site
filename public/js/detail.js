@@ -7,6 +7,7 @@
 
 import {
   apodFeature,
+  prizeFeature,
   descriptionParagraphs,
   filterColour,
   formatCount,
@@ -78,8 +79,9 @@ function build() {
  */
 function tags(image) {
   const out = [];
-  const apod = apodFeature(image);
-  if (apod) out.push(['NASA APOD', true]);
+  const prize = prizeFeature(image);
+  if (prize) out.push([prize.label, true]);
+  if (apodFeature(image)) out.push(['NASA APOD', true]);
 
   const a = image.awards;
   if (a.isIotd) out.push(['Image of the Day', true]);
@@ -264,21 +266,44 @@ function creditSection(image) {
   return section('A collaboration', `<div class="credits">${rows}</div>`);
 }
 
-/** A featured elsewhere panel, currently only NASA's Astronomy Picture of the Day. */
+const featurePanel = ({ url, badge, title, lines }) =>
+  `<a class="feature" href="${esc(url)}" target="_blank" rel="noopener">
+      <span class="feature__badge">${esc(badge)}</span>
+      <span class="feature__text">
+        <strong>${esc(title)}</strong>
+        ${lines.map((line) => `<span>${esc(line)}</span>`).join('')}
+      </span>
+      <span class="feature__go" aria-hidden="true">↗</span>
+    </a>`;
+
+/** Recognition from outside AstroBin, each panel linking to where it was given. */
 function featureSection(image) {
+  const prize = prizeFeature(image);
   const apod = apodFeature(image);
-  if (!apod) return '';
-  return section(
-    'Featured by NASA',
-    `<a class="feature" href="${esc(apod.url)}" target="_blank" rel="noopener">
-        <span class="feature__badge">APOD</span>
-        <span class="feature__text">
-          <strong>${esc(apod.title)}</strong>
-          <span>${esc(apod.label)}, ${esc(formatDate(apod.date))}</span>
-        </span>
-        <span class="feature__go" aria-hidden="true">↗</span>
-      </a>`,
-  );
+  return [
+    prize &&
+      section(
+        prize.short,
+        featurePanel({
+          url: prize.url,
+          badge: prize.date.slice(0, 4),
+          title: prize.title,
+          lines: [`Overall winner, ${prize.host}`, prize.note],
+        }),
+      ),
+    apod &&
+      section(
+        'Featured by NASA',
+        featurePanel({
+          url: apod.url,
+          badge: 'APOD',
+          title: apod.title,
+          lines: [`${apod.label}, ${formatDate(apod.date)}`],
+        }),
+      ),
+  ]
+    .filter(Boolean)
+    .join('');
 }
 
 function receptionSection(image) {

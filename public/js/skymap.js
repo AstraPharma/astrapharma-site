@@ -13,6 +13,7 @@ import {
   formatRa,
   loadCatalogue,
   loadSkyLines,
+  prizeFeature,
   searchIndex,
   topAward,
 } from './data.js';
@@ -29,6 +30,11 @@ const esc = (s) =>
 const WHOLE_SKY_FOV = 240;
 const MIN_FOV = 0.03;
 const MAX_FOV = 320;
+
+// The opening view fills its window with sky. This is how much closer than the
+// bare minimum it sits, so the corners show stars and not the stretched rim of
+// the map.
+const OPENING_CLOSER = 0.92;
 
 // Overlay colours. These sit on top of a photographic wide view, Mellinger or
 // the Gaia sky behind it, whose Milky Way band is bright and warm in either
@@ -102,13 +108,29 @@ const ENGINE_URL = 'https://cdn.jsdelivr.net/npm/aladin-lite@3.8.2/dist/aladin.j
 // waits on a host that has stopped answering.
 const CDS_PROBE_MS = 2500;
 
-// The wide map is 26 arcsec to the pixel, so it starts to soften below 7
-// degrees. The swap is deliberately held back past that point: arriving at one
-// of the photographs lands near 4 degrees, and the Mellinger colour is wanted
-// there. DSS2 takes over only once you zoom past the frame itself. The two
-// thresholds differ so a slow zoom cannot flicker between the two surveys.
-const SHARPEN_BELOW = 3;
-const SOFTEN_ABOVE = 4.5;
+// Where DSS2 takes over, in degrees across the window. By 6 degrees the wide
+// map is stretched to about twice its own resolution and its dark sky has
+// washed out to grey. Most photographs land near 4 degrees, well inside that,
+// so they arrive on a sky as crisp as they are. The way back out sits further
+// off, so a slow zoom cannot flicker between the two.
+const SHARPEN_BELOW = 6;
+const SOFTEN_ABOVE = 8;
+
+// How long the sharp survey takes to come up over the wide one, an opacity too
+// faint to see but enough for the renderer to start fetching its tiles, and how
+// often to look whether they have come.
+const SHARPEN_MS = 900;
+const UNSEEN = 0.001;
+const ARRIVAL_POLL_MS = 90;
+
+// Where to look for them, as fractions of the window: the middle and the corners.
+const ARRIVAL_POINTS = [
+  [0.5, 0.5],
+  [0.08, 0.08],
+  [0.92, 0.08],
+  [0.08, 0.92],
+  [0.92, 0.92],
+];
 
 /** Aladin's option and layer names vary between builds; never let one kill the page. */
 function attempt(label, fn) {
@@ -118,6 +140,23 @@ function attempt(label, fn) {
     console.warn('[atlas] ' + label + ':', err);
     return null;
   }
+}
+
+/**
+ * The field that fills a window with sky and leaves no black around it.
+ *
+ * The whole sky is drawn as an oval, twice as wide as it is tall, so a window
+ * is covered once its corners fall inside that oval. In this projection the
+ * oval's half axes are 2√2 and √2 times the radius of the sky. That fixes how
+ * large it has to be drawn, and the field across the middle then follows from
+ * nothing but the shape of the window.
+ */
+function coveringFov(el) {
+  const { width, height } = el.getBoundingClientRect();
+  if (!width || !height) return WHOLE_SKY_FOV;
+  const shape = height / width;
+  const field = (8 * Math.asin(1 / Math.sqrt(2 + 8 * shape * shape)) * 180) / Math.PI;
+  return Math.min(WHOLE_SKY_FOV, field * OPENING_CLOSER);
 }
 
 function showError(html) {
@@ -215,7 +254,7 @@ async function boot() {
   const wrap = document.querySelector('.sky-wrap');
   const aladin = A.aladin($('sky'), {
     survey: DEFAULT_SURVEY,
-    fov: WHOLE_SKY_FOV,
+    fov: coveringFov(wrap),
     projection: 'AIT',
     cooFrame: 'ICRS',
     target: '6 +10',
@@ -319,6 +358,14 @@ async function boot() {
     if (intro) intro.classList.add('is-gone');
   }
 
+  // Until the visitor steps in, the opening view is ours to keep. A window
+  // dragged to a new shape, or a phone turned on its side, would otherwise
+  // uncover the edge of the map.
+  new ResizeObserver(() => {
+    if (introDismissed) return;
+    attempt('opening view', () => aladin.setFoV(coveringFov(wrap)));
+  }).observe(wrap);
+
   const currentFov = () => {
     const fov = attempt('getFov', () => aladin.getFov());
     return Array.isArray(fov) ? fov[0] : WHOLE_SKY_FOV;
@@ -330,18 +377,18 @@ async function boot() {
     attempt('setProjection', () => aladin.setProjection(name));
   }
 
-  function setFov(value) {
+  function setFov(value, arriving = false) {
     const clamped = Math.min(MAX_FOV, Math.max(MIN_FOV, value));
     attempt('setFoV', () => aladin.setFoV(clamped));
     // Answer the zoom straight away rather than waiting for the next frame.
-    applySurvey(clamped);
+    applySurvey(clamped, arriving);
   }
 
   /** Frames one image: centred, with room around it to see the context. */
   function flyTo(image) {
     if (!image.sky) return;
     const extent = Math.max(image.sky.fovWidth || 1, image.sky.fovHeight || 1);
-    setFov(extent * 2.4);
+    setFov(extent * 2.4, true);
     attempt('gotoRaDec', () => aladin.gotoRaDec(image.sky.ra, image.sky.dec));
     dismissIntro();
   }
@@ -534,27 +581,93 @@ async function boot() {
   surveyEl.value = defaultKey;
 
   let baseSurvey = DEFAULT_SURVEY;
-  let activeSurvey = DEFAULT_SURVEY;
+  let sharp = false;
+  let sharpLayer = null;
+  let sharpLaid = false;
+  let sharpFade = 0;
+  let sharpWait = 0;
 
   /**
-   * Picks the survey for the current field of view and only tells Aladin when
-   * the answer actually changes, since this is called on every view update.
+   * True once the sharp survey has its own picture of the current view. A point
+   * reads as nothing until its tile is in. One of the five may be missing, so a
+   * single tile that fails to load cannot hold the rest back.
    */
-  function applySurvey(fov) {
-    let wanted = baseSurvey;
-    if ($('t-sharpen').checked && SHARP_SURVEY && baseSurvey === DEFAULT_SURVEY) {
-      const sharp = activeSurvey === SHARP_SURVEY;
-      if (!sharp && fov < SHARPEN_BELOW) wanted = SHARP_SURVEY;
-      else if (sharp && fov < SOFTEN_ABOVE) wanted = SHARP_SURVEY;
+  function sharpHasArrived() {
+    if (!sharpLayer.added) return false;
+    const [width, height] = aladin.getSize();
+    const seen = ARRIVAL_POINTS.filter(([x, y]) => sharpLayer.readPixel(width * x, height * y));
+    return seen.length >= ARRIVAL_POINTS.length - 1;
+  }
+
+  /**
+   * Brings the sharp survey up over the wide one, or lets it go again. It is
+   * laid on top rather than swapped in, and held back until its tiles have
+   * come, because either shortcut blacks out the sky right where the visitor is
+   * looking. On a slow line the wide sky simply stays until there is something
+   * better to show.
+   */
+  function fadeSharp(on) {
+    clearTimeout(sharpWait);
+    cancelAnimationFrame(sharpFade);
+
+    if (on && !sharpLaid) {
+      sharpLaid = !!attempt('sharp survey', () => {
+        sharpLayer ??= A.imageHiPS(SHARP_SURVEY);
+        aladin.setOverlayImageLayer(sharpLayer, 'sharp');
+        sharpLayer.setOpacity(UNSEEN);
+        return true;
+      });
     }
-    if (wanted === activeSurvey) return;
-    activeSurvey = wanted;
-    attempt('setBaseImageLayer', () => aladin.setBaseImageLayer(wanted));
+    if (!sharpLaid) return;
+    if (on && !attempt('sharp tiles', sharpHasArrived)) {
+      sharpWait = setTimeout(fadeSharp, ARRIVAL_POLL_MS, true);
+      return;
+    }
+
+    const from = sharpLayer.getOpacity();
+    const to = on ? 1 : 0;
+    const began = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, Math.max(0, (now - began) / SHARPEN_MS));
+      const eased = t * t * (3 - 2 * t);
+      sharpLayer.setOpacity(from + (to - from) * eased);
+      if (t < 1) sharpFade = requestAnimationFrame(step);
+      else if (!on) liftSharp();
+    };
+    sharpFade = requestAnimationFrame(step);
+  }
+
+  /**
+   * Takes the faded survey off altogether, since a layer nobody can see still
+   * downloads its tiles. One that was called for and then dropped before it had
+   * even been laid has to arrive before it can be lifted.
+   */
+  function liftSharp() {
+    if (!sharpLayer.added) {
+      sharpWait = setTimeout(liftSharp, ARRIVAL_POLL_MS);
+      return;
+    }
+    attempt('sharp survey', () => aladin.removeImageLayer('sharp'));
+    sharpLaid = false;
+  }
+
+  /**
+   * Decides whether the current field calls for the sharp survey, and acts only
+   * when the answer changes, since this runs on every view update. Flying to a
+   * photograph leans towards sharp, so that one landing between the two limits
+   * still arrives on a crisp sky.
+   */
+  function applySurvey(fov, arriving = false) {
+    const allowed = $('t-sharpen').checked && SHARP_SURVEY && baseSurvey === DEFAULT_SURVEY;
+    const wanted = !!allowed && fov < (sharp || arriving ? SOFTEN_ABOVE : SHARPEN_BELOW);
+    if (wanted === sharp) return;
+    sharp = wanted;
+    fadeSharp(sharp);
   }
 
   surveyEl.addEventListener('change', (event) => {
     baseSurvey = surveyUrl.get(event.target.value) || DEFAULT_SURVEY;
-    activeSurvey = null;
+    attempt('setBaseImageLayer', () => aladin.setBaseImageLayer(baseSurvey));
     applySurvey(currentFov());
   });
 
@@ -779,6 +892,25 @@ async function boot() {
     .join('');
 
   $('intro-go').addEventListener('click', dismissIntro);
+
+  // The photograph that took the Greenwich title is credited on the opening
+  // view, and choosing the credit goes straight to its place in the sky.
+  const prized = images.find(prizeFeature);
+  if (prized) {
+    const prize = prizeFeature(prized);
+    const honour = $('intro-honour');
+    honour.href = '#' + prized.hash;
+    honour.innerHTML =
+      `<span class="intro__honour-title">${esc(prize.label)}</span>` +
+      `<span class="intro__honour-text">${esc(prize.host)}. ${esc(prize.note)}</span>` +
+      '<span class="intro__honour-link arrow-link">See the photograph</span>';
+    honour.hidden = false;
+    honour.addEventListener('click', (event) => {
+      event.preventDefault();
+      dismissIntro();
+      select(prized, { fly: true });
+    });
+  }
   intro.addEventListener('click', (event) => {
     if (event.target === intro) dismissIntro();
   });

@@ -140,15 +140,25 @@ const FILTER_COLOURS = {
 
 export const filterColour = (type) => FILTER_COLOURS[type] ?? 'var(--f-other)';
 
+const featureOf = (image, kind) =>
+  (image.features ?? []).find((f) => f.kind === kind) ?? null;
+
+/** The Greenwich title, on the photograph that won it. */
+export const prizeFeature = (image) => featureOf(image, 'apy');
+
 /** The APOD entry for an image, if it has one. */
-export const apodFeature = (image) =>
-  (image.features ?? []).find((f) => f.kind === 'apod') ?? null;
+export const apodFeature = (image) => featureOf(image, 'apod');
 
 /**
- * The single most significant honour on an image. A NASA Astronomy Picture of
- * the Day outranks anything AstroBin awards, so it comes first.
+ * The single most significant honour on an image. Astronomy Photographer of the
+ * Year stands above everything, then a NASA Astronomy Picture of the Day, which
+ * outranks anything AstroBin awards.
  */
 export function topAward(image) {
+  const prize = prizeFeature(image);
+  if (prize) {
+    return { label: prize.label, short: prize.short, className: 'award--apy', url: prize.url };
+  }
   const apod = apodFeature(image);
   if (apod) {
     return { label: 'NASA APOD', short: 'NASA APOD', className: 'award--apod', url: apod.url };

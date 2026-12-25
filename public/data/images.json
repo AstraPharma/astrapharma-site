@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T18:38:03.168Z",
+  "generated": "2026-12-25T12:31:54.820Z",
   "profile": {
     "username": "AstraPharma",
     "displayName": "Ali Alobaidly",
@@ -8,14 +8,15 @@
   "totals": {
     "images": 44,
     "solved": 43,
-    "integrationHours": 812.1,
-    "frames": 10401,
-    "views": 38901,
-    "likes": 8909,
-    "nights": 66,
+    "integrationHours": 827.1,
+    "frames": 10581,
+    "views": 37870,
+    "likes": 8841,
+    "nights": 68,
     "constellations": [
       "CMa",
       "CVn",
+      "Cam",
       "Cas",
       "Cep",
       "Cyg",
@@ -34,8 +35,8 @@
     ],
     "apod": 1,
     "iotd": 2,
-    "topPicks": 19,
-    "topPickNominations": 21
+    "topPicks": 20,
+    "topPickNominations": 20
   },
   "equipment": [
     {
@@ -69,28 +70,28 @@
       "images": 20
     },
     {
-      "category": "telescopes",
-      "name": "Celestron EdgeHD 9.25\"",
-      "type": "CATADIOPTRIC_ACF_SCHMIDT_CASSEGRAIN",
-      "images": 19
-    },
-    {
       "category": "mounts",
       "name": "ZWO AM5",
       "type": "EQUATORIAL",
       "images": 19
     },
     {
-      "category": "filters",
-      "name": "Chroma Lum 36 mm",
-      "type": "L",
+      "category": "telescopes",
+      "name": "Askar 140APO",
+      "type": "REFRACTOR_APOCHROMATIC",
       "images": 18
     },
     {
       "category": "telescopes",
-      "name": "Askar 140APO",
-      "type": "REFRACTOR_APOCHROMATIC",
-      "images": 17
+      "name": "Celestron EdgeHD 9.25\"",
+      "type": "CATADIOPTRIC_ACF_SCHMIDT_CASSEGRAIN",
+      "images": 18
+    },
+    {
+      "category": "filters",
+      "name": "Chroma Lum 36 mm",
+      "type": "L",
+      "images": 18
     },
     {
       "category": "filters",
@@ -114,31 +115,25 @@
       "category": "accessories",
       "name": "Celestron 0.7X Reducer EdgeHD925 (94245)",
       "type": "FOCAL_MODIFIER_FIELD_CORRECTOR",
-      "images": 14
+      "images": 13
     },
     {
       "category": "filters",
       "name": "Antlia Red 36 mm",
       "type": "R",
-      "images": 10
+      "images": 11
     },
     {
       "category": "filters",
       "name": "Antlia Blue 36 mm",
       "type": "B",
-      "images": 9
+      "images": 10
     },
     {
       "category": "filters",
       "name": "Antlia Green 36 mm",
       "type": "G",
-      "images": 9
-    },
-    {
-      "category": "cameras",
-      "name": "ZWO ASI2600MC Pro",
-      "type": "DEDICATED_DEEP_SKY",
-      "images": 9
+      "images": 10
     },
     {
       "category": "filters",
@@ -156,6 +151,12 @@
       "category": "filters",
       "name": "Chroma OIII 3nm Bandpass 36 mm",
       "type": "OIII",
+      "images": 8
+    },
+    {
+      "category": "cameras",
+      "name": "ZWO ASI2600MC Pro",
+      "type": "DEDICATED_DEEP_SKY",
       "images": 8
     },
     {
@@ -186,7 +187,7 @@
       "category": "mounts",
       "name": "ZWO AM5N",
       "type": "EQUATORIAL",
-      "images": 5
+      "images": 6
     },
     {
       "category": "telescopes",
@@ -381,6 +382,424 @@
   ],
   "images": [
     {
+      "hash": "t4gpyv",
+      "pk": 1333764,
+      "title": "IC 348 - 38h (HaLRGB)",
+      "astrobinUrl": "https://app.astrobin.com/i/t4gpyv",
+      "published": "2026-12-23T00:05:07.797715",
+      "uploaded": "2026-12-21T18:53:23.947224",
+      "descriptionHtml": "<p>IC 348 is a young open star cluster within a faint reflection nebula in the constellation Perseus, about 1000 light years from Earth.  At around two million years old, IC 348 is relatively young, hosting over 400 stars, including many pre-main sequence stars known as T Tauri stars. Among them are numerous brown dwarfs.<br><br>There is a strange red spot, located in the core of IC 348. Upon first glance you may deem this strange discoloration a defect of the image, I did too. Upon investigation of the data however, I realised that the signal indeed exists in the hydrogen alpha band. This was particularly interesting to me as I have never seen it before. It makes for a mesmerising blend between the cold blues of the nebula itself and the stark concentration of red in the centre amongst the stars.<br><br>This image of IC 348 was captured using two identical 140mm refractors under the clear yet challenging skies of the Salmy Desert in Kuwait. The data, accumulated over an exhausting 38 hours, showcases the cluster’s intricate details with stunning clarity. <br><br>While often overshadowed by its brighter neighbor, the California Nebula (NGC 1499), IC 348 holds a quiet beauty of its own, one that reveals itself only through patience, long exposure imaging, and a deep appreciation for the subtleties of the cosmos.</p>",
+      "width": 5354,
+      "height": 3011,
+      "constellation": "Per",
+      "subjectType": "DEEP_SKY",
+      "acquisitionType": "REGULAR",
+      "dataSource": "TRAVELLER",
+      "themes": [
+        "DARK_NEBULAE",
+        "LRGB",
+        "NARROWBAND"
+      ],
+      "owner": {
+        "name": "Ali Alobaidly",
+        "username": "AstraPharma",
+        "avatar": "https://cdn.astrobin.com/images/avatars/5/1/104325/resized/64/9854cc835a287a6b00f529bf981a00f7.png",
+        "url": "https://app.astrobin.com/u/AstraPharma",
+        "isSelf": true
+      },
+      "collaborators": [],
+      "stats": {
+        "views": 196,
+        "likes": 120,
+        "bookmarks": 6,
+        "comments": 1
+      },
+      "awards": {
+        "isIotd": false,
+        "iotdDate": null,
+        "isTopPick": true,
+        "isTopPickNomination": false
+      },
+      "features": [],
+      "sky": {
+        "ra": 55.6727094,
+        "dec": 32.1727152,
+        "pixscale": 0.987,
+        "orientation": -7.803,
+        "radius": 0.841,
+        "fovWidth": 1.4678883333333335,
+        "fovHeight": 0.8255158333333333,
+        "objectsInField": [
+          "IC 348",
+          "omi Per Cloud",
+          "IC 1985",
+          "38 omi Per",
+          "Atik",
+          "V* V927 Per",
+          "Dust-Ball"
+        ],
+        "footprint": [
+          [
+            56.4685883,
+            32.6782517
+          ],
+          [
+            54.7462424,
+            32.4778693
+          ],
+          [
+            54.8861306,
+            31.6624078
+          ],
+          [
+            56.593425,
+            31.8607957
+          ]
+        ],
+        "footprintSource": "solved",
+        "annotationSvg": "https://cdn.astrobin.com/pixinsight-solutions-regular/R8WQK9MX6G56KV76CLOTANHUVV2NWXTC-4870740c.svg",
+        "skyPlot": null
+      },
+      "thumbnails": {
+        "small": "https://cdn.astrobin.com/thumbs/dChikjCy6kpq_130x130_4KLbUDaH.png?v=1797879461",
+        "card": "https://cdn.astrobin.com/thumbs/dChikjCy6kpq_460x320_rO8_s78v.png?v=1797984488",
+        "regular": "https://cdn.astrobin.com/thumbs/dChikjCy6kpq_620x0_1g3BC9VT.png?v=1797984488",
+        "hd": "https://cdn.astrobin.com/thumbs/dChikjCy6kpq_1824x0__sPnTECk.png?v=1797984488",
+        "qhd": "https://cdn.astrobin.com/thumbs/dChikjCy6kpq_2560x0_n1wMX-gx.png?v=1797984488"
+      },
+      "equipment": {
+        "telescopes": [
+          {
+            "name": "Askar 140APO",
+            "type": "REFRACTOR_APOCHROMATIC",
+            "website": "https://www.sharpstar-optics.com/Products_1/90.html"
+          }
+        ],
+        "cameras": [
+          {
+            "name": "ZWO ASI2600MM Pro",
+            "type": "DEDICATED_DEEP_SKY",
+            "website": "https://astronomy-imaging-camera.com/product/asi2600mm-pro-mono"
+          }
+        ],
+        "mounts": [
+          {
+            "name": "ZWO AM5",
+            "type": "EQUATORIAL",
+            "website": null
+          }
+        ],
+        "filters": [
+          {
+            "name": "Antlia 3nm Narrowband H-alpha 36 mm",
+            "type": "H_ALPHA",
+            "website": "http://www.antliafilter.com/pd.jsp?id=53#pfc=%7B%22groupIds%22%3A%5B4%5D%2C%22lid%22%3A1%2C%22sc%22%3A%7B%22key%22%3A%22addedTime%22%2C%22desc%22%3Afalse%7D%7D&_jcp=3_4"
+          },
+          {
+            "name": "Antlia Blue 36 mm",
+            "type": "B",
+            "website": "http://www.antliafilter.com/pd.jsp?id=100#pfc=%7B%22groupIds%22%3A%5B5%5D%2C%22lid%22%3A1%2C%22sc%22%3A%7B%22key%22%3A%22addedTime%22%2C%22desc%22%3Afalse%7D%7D&_jcp=3_5"
+          },
+          {
+            "name": "Antlia Green 36 mm",
+            "type": "G",
+            "website": "http://www.antliafilter.com/pd.jsp?id=100#pfc=%7B%22groupIds%22%3A%5B5%5D%2C%22lid%22%3A1%2C%22sc%22%3A%7B%22key%22%3A%22addedTime%22%2C%22desc%22%3Afalse%7D%7D&_jcp=3_5"
+          },
+          {
+            "name": "Antlia Red 36 mm",
+            "type": "R",
+            "website": "http://www.antliafilter.com/pd.jsp?id=100#pfc=%7B%22groupIds%22%3A%5B5%5D%2C%22lid%22%3A1%2C%22sc%22%3A%7B%22key%22%3A%22addedTime%22%2C%22desc%22%3Afalse%7D%7D&_jcp=3_5"
+          },
+          {
+            "name": "Chroma Lum 36 mm",
+            "type": "L",
+            "website": "https://www.chroma.com/products/parts/lum"
+          }
+        ],
+        "accessories": [
+          {
+            "name": "Askar 0.8x Full Frame Reducer / Flattener for 140APO Telescope",
+            "type": "FOCAL_MODIFIER_FIELD_CORRECTOR",
+            "website": null
+          }
+        ],
+        "software": [],
+        "guidingTelescopes": [],
+        "guidingCameras": []
+      },
+      "acquisitions": {
+        "totalSeconds": 136800,
+        "totalHours": 38,
+        "totalFrames": 456,
+        "nightCount": 3,
+        "nights": [
+          "2024-11-27",
+          "2024-11-28",
+          "2024-11-29"
+        ],
+        "firstNight": "2024-11-27",
+        "lastNight": "2024-11-29",
+        "byFilter": [
+          {
+            "filter": "Chroma Lum 36 mm",
+            "filterType": "L",
+            "frames": 256,
+            "seconds": 76800,
+            "hours": 21.33,
+            "subLengths": [
+              300
+            ]
+          },
+          {
+            "filter": "Antlia 3nm Narrowband H-alpha 36 mm",
+            "filterType": "H_ALPHA",
+            "frames": 68,
+            "seconds": 20400,
+            "hours": 5.67,
+            "subLengths": [
+              300
+            ]
+          },
+          {
+            "filter": "Antlia Blue 36 mm",
+            "filterType": "B",
+            "frames": 48,
+            "seconds": 14400,
+            "hours": 4,
+            "subLengths": [
+              300
+            ]
+          },
+          {
+            "filter": "Antlia Red 36 mm",
+            "filterType": "R",
+            "frames": 48,
+            "seconds": 14400,
+            "hours": 4,
+            "subLengths": [
+              300
+            ]
+          },
+          {
+            "filter": "Antlia Green 36 mm",
+            "filterType": "G",
+            "frames": 36,
+            "seconds": 10800,
+            "hours": 3,
+            "subLengths": [
+              300
+            ]
+          }
+        ]
+      },
+      "moon": {
+        "averageAge": 27.351639675206734,
+        "averageIllumination": 0.05640069071528262
+      },
+      "location": {
+        "name": "Al Salmy Desert",
+        "state": "Al Jahra Governorate",
+        "country": "KW",
+        "bortle": 4.5
+      }
+    },
+    {
+      "hash": "iiq329",
+      "pk": 1332481,
+      "title": "vdB 15 & vdB 14 - The Blue Sail (LRGB)",
+      "astrobinUrl": "https://app.astrobin.com/i/iiq329",
+      "published": "2026-12-21T00:05:07.389843",
+      "uploaded": "2026-12-19T12:07:10.937915",
+      "descriptionHtml": "<p><span style=\"font-size: 14.4px;\">VdB 14 and VdB 15, two delicate reflection nebulae located in the constellation Camelopardalis, near the edge of the Perseus Arm of the Milky Way, roughly 1,200 light-years from Earth. Captured with a 140mm apochromatic triplet refractor at 784mm focal length.</span></p>",
+      "width": 3742,
+      "height": 5563,
+      "constellation": "Cam",
+      "subjectType": "DEEP_SKY",
+      "acquisitionType": "REGULAR",
+      "dataSource": "TRAVELLER",
+      "themes": [
+        "BROADBAND",
+        "LRGB"
+      ],
+      "owner": {
+        "name": "Ali Alobaidly",
+        "username": "AstraPharma",
+        "avatar": "https://cdn.astrobin.com/images/avatars/5/1/104325/resized/64/9854cc835a287a6b00f529bf981a00f7.png",
+        "url": "https://app.astrobin.com/u/AstraPharma",
+        "isSelf": true
+      },
+      "collaborators": [],
+      "stats": {
+        "views": 207,
+        "likes": 117,
+        "bookmarks": 4,
+        "comments": 2
+      },
+      "awards": {
+        "isIotd": false,
+        "iotdDate": null,
+        "isTopPick": true,
+        "isTopPickNomination": false
+      },
+      "features": [],
+      "sky": {
+        "ra": 52.6983779,
+        "dec": 59.2360482,
+        "pixscale": 0.988,
+        "orientation": -175.018,
+        "radius": 0.919,
+        "fovWidth": 1.026971111111111,
+        "fovHeight": 1.5267344444444444,
+        "objectsInField": [],
+        "footprint": [
+          [
+            51.594547,
+            58.5171058
+          ],
+          [
+            53.5468867,
+            58.4301901
+          ],
+          [
+            53.8495985,
+            59.9455597
+          ],
+          [
+            51.8088388,
+            60.0367356
+          ]
+        ],
+        "footprintSource": "solved",
+        "annotationSvg": "https://cdn.astrobin.com/pixinsight-solutions-regular/SDYUB1PLNJ9OQIG4XOUL9PZFGMBT77H1-538a89e8.svg",
+        "skyPlot": null
+      },
+      "thumbnails": {
+        "small": "https://cdn.astrobin.com/thumbs/Npvp4S5dgMkv_130x130_fNiPghoP.png?v=1797682373",
+        "card": "https://cdn.astrobin.com/thumbs/Npvp4S5dgMkv_460x320_Y-9f5eMo.png?v=1797811635",
+        "regular": "https://cdn.astrobin.com/thumbs/Npvp4S5dgMkv_620x0_1g3BC9VT.png?v=1797811635",
+        "hd": "https://cdn.astrobin.com/thumbs/Npvp4S5dgMkv_1824x0__sPnTECk.png?v=1797811635",
+        "qhd": "https://cdn.astrobin.com/thumbs/Npvp4S5dgMkv_2560x0_n1wMX-gx.png?v=1797811635"
+      },
+      "equipment": {
+        "telescopes": [
+          {
+            "name": "Askar 140APO",
+            "type": "REFRACTOR_APOCHROMATIC",
+            "website": "https://www.sharpstar-optics.com/Products_1/90.html"
+          }
+        ],
+        "cameras": [
+          {
+            "name": "ZWO ASI2600MM Pro",
+            "type": "DEDICATED_DEEP_SKY",
+            "website": "https://astronomy-imaging-camera.com/product/asi2600mm-pro-mono"
+          }
+        ],
+        "mounts": [
+          {
+            "name": "Sky-Watcher EQ8-R Pro",
+            "type": "GERMAN_EQUATORIAL",
+            "website": "https://inter-static.skywatcher.com/downloads/eq8r_v2.pdf"
+          },
+          {
+            "name": "ZWO AM5N",
+            "type": "EQUATORIAL",
+            "website": null
+          }
+        ],
+        "filters": [
+          {
+            "name": "Antlia Blue 36 mm",
+            "type": "B",
+            "website": "http://www.antliafilter.com/pd.jsp?id=100#pfc=%7B%22groupIds%22%3A%5B5%5D%2C%22lid%22%3A1%2C%22sc%22%3A%7B%22key%22%3A%22addedTime%22%2C%22desc%22%3Afalse%7D%7D&_jcp=3_5"
+          },
+          {
+            "name": "Antlia Green 36 mm",
+            "type": "G",
+            "website": "http://www.antliafilter.com/pd.jsp?id=100#pfc=%7B%22groupIds%22%3A%5B5%5D%2C%22lid%22%3A1%2C%22sc%22%3A%7B%22key%22%3A%22addedTime%22%2C%22desc%22%3Afalse%7D%7D&_jcp=3_5"
+          },
+          {
+            "name": "Antlia Red 36 mm",
+            "type": "R",
+            "website": "http://www.antliafilter.com/pd.jsp?id=100#pfc=%7B%22groupIds%22%3A%5B5%5D%2C%22lid%22%3A1%2C%22sc%22%3A%7B%22key%22%3A%22addedTime%22%2C%22desc%22%3Afalse%7D%7D&_jcp=3_5"
+          },
+          {
+            "name": "Chroma Lum 36 mm",
+            "type": "L",
+            "website": "https://www.chroma.com/products/parts/lum"
+          }
+        ],
+        "accessories": [],
+        "software": [],
+        "guidingTelescopes": [],
+        "guidingCameras": []
+      },
+      "acquisitions": {
+        "totalSeconds": 116100,
+        "totalHours": 32.25,
+        "totalFrames": 387,
+        "nightCount": 2,
+        "nights": [
+          "2025-10-23",
+          "2025-10-24"
+        ],
+        "firstNight": "2025-10-23",
+        "lastNight": "2025-10-24",
+        "byFilter": [
+          {
+            "filter": "Chroma Lum 36 mm",
+            "filterType": "L",
+            "frames": 189,
+            "seconds": 56700,
+            "hours": 15.75,
+            "subLengths": [
+              300
+            ]
+          },
+          {
+            "filter": "Antlia Red 36 mm",
+            "filterType": "R",
+            "frames": 73,
+            "seconds": 21900,
+            "hours": 6.08,
+            "subLengths": [
+              300
+            ]
+          },
+          {
+            "filter": "Antlia Blue 36 mm",
+            "filterType": "B",
+            "frames": 68,
+            "seconds": 20400,
+            "hours": 5.67,
+            "subLengths": [
+              300
+            ]
+          },
+          {
+            "filter": "Antlia Green 36 mm",
+            "filterType": "G",
+            "frames": 57,
+            "seconds": 17100,
+            "hours": 4.75,
+            "subLengths": [
+              300
+            ]
+          }
+        ]
+      },
+      "moon": {
+        "averageAge": 2.22993218644284,
+        "averageIllumination": 0.057223160163802606
+      },
+      "location": {
+        "name": "Al Salmy Desert",
+        "state": "Al Jahra Governorate",
+        "country": "KW",
+        "bortle": 4.5
+      }
+    },
+    {
       "hash": "vn6x1s",
       "pk": 1322257,
       "title": "Dreyer’s Nebula (IC 447) - LRGB",
@@ -408,9 +827,9 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 2174,
-        "likes": 605,
-        "bookmarks": 77,
+        "views": 2244,
+        "likes": 607,
+        "bookmarks": 79,
         "comments": 35
       },
       "awards": {
@@ -642,7 +1061,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 526,
+        "views": 533,
         "likes": 212,
         "bookmarks": 15,
         "comments": 7
@@ -874,7 +1293,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 628,
+        "views": 634,
         "likes": 226,
         "bookmarks": 24,
         "comments": 16
@@ -1060,7 +1479,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 832,
+        "views": 836,
         "likes": 213,
         "bookmarks": 26,
         "comments": 19
@@ -1316,7 +1735,7 @@
         }
       ],
       "stats": {
-        "views": 799,
+        "views": 808,
         "likes": 261,
         "bookmarks": 15,
         "comments": 13
@@ -1616,7 +2035,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 589,
+        "views": 591,
         "likes": 192,
         "bookmarks": 13,
         "comments": 9
@@ -1868,7 +2287,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 2019,
+        "views": 2042,
         "likes": 403,
         "bookmarks": 16,
         "comments": 21
@@ -2083,7 +2502,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 386,
+        "views": 387,
         "likes": 152,
         "bookmarks": 2,
         "comments": 2
@@ -2315,7 +2734,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 369,
+        "views": 372,
         "likes": 142,
         "bookmarks": 6,
         "comments": 8
@@ -2547,7 +2966,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 753,
+        "views": 763,
         "likes": 255,
         "bookmarks": 20,
         "comments": 17
@@ -2809,7 +3228,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 525,
+        "views": 527,
         "likes": 177,
         "bookmarks": 5,
         "comments": 3
@@ -3009,7 +3428,7 @@
         }
       ],
       "stats": {
-        "views": 732,
+        "views": 735,
         "likes": 184,
         "bookmarks": 6,
         "comments": 2
@@ -3432,7 +3851,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 494,
+        "views": 495,
         "likes": 188,
         "bookmarks": 11,
         "comments": 12
@@ -3635,7 +4054,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 785,
+        "views": 788,
         "likes": 226,
         "bookmarks": 21,
         "comments": 13
@@ -3843,7 +4262,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 1180,
+        "views": 1186,
         "likes": 287,
         "bookmarks": 26,
         "comments": 20
@@ -4031,8 +4450,8 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 1844,
-        "likes": 280,
+        "views": 1859,
+        "likes": 281,
         "bookmarks": 21,
         "comments": 24
       },
@@ -4042,7 +4461,19 @@
         "isTopPick": true,
         "isTopPickNomination": false
       },
-      "features": [],
+      "features": [
+        {
+          "kind": "apy",
+          "short": "Astronomy Photographer of the Year",
+          "label": "Astronomy Photographer of the Year 2026",
+          "host": "Royal Observatory Greenwich",
+          "title": "The Quiet Predator",
+          "note": "The first person from the Middle East to win the title.",
+          "date": "2026-09-17",
+          "url": "https://www.rmg.co.uk/whats-on/astronomy-photographer-year/galleries/overall-winners-2026",
+          "story": "https://www.rmg.co.uk/stories/space-astronomy/photographing-deep-space-shark-kuwait-desert"
+        }
+      ],
       "sky": {
         "ra": 332.24288451,
         "dec": 73.23304149,
@@ -4477,7 +4908,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 857,
+        "views": 859,
         "likes": 192,
         "bookmarks": 13,
         "comments": 3
@@ -4658,7 +5089,7 @@
         }
       ],
       "stats": {
-        "views": 1125,
+        "views": 1131,
         "likes": 271,
         "bookmarks": 15,
         "comments": 15
@@ -4931,7 +5362,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 2383,
+        "views": 2392,
         "likes": 307,
         "bookmarks": 53,
         "comments": 27
@@ -5152,228 +5583,6 @@
       }
     },
     {
-      "hash": "mijfud",
-      "pk": 1042174,
-      "title": "Atik, IC 348, LDN 1470 and LBN 749 - 38h",
-      "astrobinUrl": "https://app.astrobin.com/i/mijfud",
-      "published": "2025-03-25T06:27:03.383605",
-      "uploaded": "2025-03-25T06:15:02.582489",
-      "descriptionHtml": "IC 348 is a young open star cluster nestled within a faint reflection nebula in the constellation Perseus, about 1,000 light-years from Earth. It sits within the vast Perseus Molecular Cloud, a rich star-forming region filled with dark nebulae and interstellar dust. At around two million years old, IC 348 is relatively young, hosting over 400 stars, including many pre-main sequence stars known as T Tauri stars. Among them are numerous brown dwarfs, failed stars that never gathered enough mass to ignite hydrogen fusion, some of which show evidence of protoplanetary disks, hinting at the possibility of planet formation even around these dim celestial bodies.<br><br>Unlike emission nebulae that glow due to ionized gas, the reflection nebula surrounding IC 348 shines by scattering the light of nearby young stars, giving it a soft, bluish-white glow. This makes it a challenging target for astrophotographers, as the nebulosity is faint and can easily be lost against the backdrop of dark interstellar dust. Wide-field images often reveal its connection to nearby dark nebulae, such as Barnard 3 and Barnard 4, adding to the complexity of the region. Given its location in Perseus, it is best observed during the winter months when the constellation is high in the night sky.<br><br>There is a strange red spot, located in the core of IC 348. Upon first glance you may deem this strange discoloration a defect of the image, I did too. Upon investigation of the data however, I realised that the signal indeed exists in the hydrogen alpha band. This was particularly interesting to me as I have never seen it before. It makes for a mesmerising blend between the cold blues of the nebula itself and the stark concentration of red in the centre amongst the stars.<br><br>This image of IC 348 was captured using two identical 140mm refractors under the clear yet challenging skies of the Salmy Desert in Kuwait. The data, accumulated over an exhausting 38 hours, showcases the cluster’s intricate details with stunning clarity. The addition of Ha data highlights the region’s energetic processes, emphasizing the interplay of stars, gas, and dust that defines this region. The rest of the data was captured in broadband, preserving the natural color of both the nebulae and the surrounding dust. <br><br>While often overshadowed by its brighter neighbor, the California Nebula (NGC 1499), IC 348 holds a quiet beauty of its own, one that reveals itself only through patience, long exposure imaging, and a deep appreciation for the subtleties of the cosmos.",
-      "width": 6094,
-      "height": 4053,
-      "constellation": "Per",
-      "subjectType": "DEEP_SKY",
-      "acquisitionType": "REGULAR",
-      "dataSource": "TRAVELLER",
-      "themes": [
-        "EMISSION_NEBULAE",
-        "LRGB",
-        "NARROWBAND",
-        "STAR_CLUSTERS"
-      ],
-      "owner": {
-        "name": "Ali Alobaidly",
-        "username": "AstraPharma",
-        "avatar": "https://cdn.astrobin.com/images/avatars/5/1/104325/resized/64/9854cc835a287a6b00f529bf981a00f7.png",
-        "url": "https://app.astrobin.com/u/AstraPharma",
-        "isSelf": true
-      },
-      "collaborators": [],
-      "stats": {
-        "views": 865,
-        "likes": 174,
-        "bookmarks": 12,
-        "comments": 0
-      },
-      "awards": {
-        "isIotd": false,
-        "iotdDate": null,
-        "isTopPick": true,
-        "isTopPickNomination": false
-      },
-      "features": [],
-      "sky": {
-        "ra": 55.74641816,
-        "dec": 32.19406008,
-        "pixscale": 0.986,
-        "orientation": -3.564,
-        "radius": 1.002,
-        "fovWidth": 1.669078888888889,
-        "fovHeight": 1.1100716666666666,
-        "objectsInField": [
-          "38 Per)",
-          "Alatik (ο Per",
-          "Ati",
-          "IC 348",
-          "The star Atik",
-          "omi Per Cloud"
-        ],
-        "footprint": [
-          [
-            56.69335385,
-            32.79386531
-          ],
-          [
-            54.71874727,
-            32.69030726
-          ],
-          [
-            54.8119231,
-            31.586082
-          ],
-          [
-            56.76246869,
-            31.68855442
-          ]
-        ],
-        "footprintSource": "solved",
-        "annotationSvg": "https://cdn.astrobin.com/pixinsight-solutions-regular/JPRD1OF82QXOQGDQOZX852J8RF5AGTGE.svg",
-        "skyPlot": "https://cdn.astrobin.com/images/skyplots/images/104325/2025/864fcff0-d5a5-404e-a195-dd766440a4a4.jpg"
-      },
-      "thumbnails": {
-        "small": "https://cdn.astrobin.com/thumbs/Z1w5fTZZjT9v_130x130_3w23UUir.png",
-        "card": "https://cdn.astrobin.com/thumbs/Z1w5fTZZjT9v_460x320_wuLY7oZZ.jpg?v=1777807344",
-        "regular": "https://cdn.astrobin.com/thumbs/Z1w5fTZZjT9v_620x0_esdlMP5Y.jpg?v=1777807344",
-        "hd": "https://cdn.astrobin.com/thumbs/Z1w5fTZZjT9v_1824x0_esdlMP5Y.jpg?v=1777807344",
-        "qhd": "https://cdn.astrobin.com/thumbs/Z1w5fTZZjT9v_2560x0_esdlMP5Y.jpg?v=1777807344"
-      },
-      "equipment": {
-        "telescopes": [
-          {
-            "name": "Askar 140APO",
-            "type": "REFRACTOR_APOCHROMATIC",
-            "website": "https://www.sharpstar-optics.com/Products_1/90.html"
-          }
-        ],
-        "cameras": [
-          {
-            "name": "ZWO ASI2600MM Pro",
-            "type": "DEDICATED_DEEP_SKY",
-            "website": "https://astronomy-imaging-camera.com/product/asi2600mm-pro-mono"
-          }
-        ],
-        "mounts": [
-          {
-            "name": "ZWO AM5",
-            "type": "EQUATORIAL",
-            "website": null
-          }
-        ],
-        "filters": [
-          {
-            "name": "Antlia 3nm Narrowband H-alpha 36 mm",
-            "type": "H_ALPHA",
-            "website": "http://www.antliafilter.com/pd.jsp?id=53#pfc=%7B%22groupIds%22%3A%5B4%5D%2C%22lid%22%3A1%2C%22sc%22%3A%7B%22key%22%3A%22addedTime%22%2C%22desc%22%3Afalse%7D%7D&_jcp=3_4"
-          },
-          {
-            "name": "Antlia Blue 36 mm",
-            "type": "B",
-            "website": "http://www.antliafilter.com/pd.jsp?id=100#pfc=%7B%22groupIds%22%3A%5B5%5D%2C%22lid%22%3A1%2C%22sc%22%3A%7B%22key%22%3A%22addedTime%22%2C%22desc%22%3Afalse%7D%7D&_jcp=3_5"
-          },
-          {
-            "name": "Antlia Green 36 mm",
-            "type": "G",
-            "website": "http://www.antliafilter.com/pd.jsp?id=100#pfc=%7B%22groupIds%22%3A%5B5%5D%2C%22lid%22%3A1%2C%22sc%22%3A%7B%22key%22%3A%22addedTime%22%2C%22desc%22%3Afalse%7D%7D&_jcp=3_5"
-          },
-          {
-            "name": "Antlia Red 36 mm",
-            "type": "R",
-            "website": "http://www.antliafilter.com/pd.jsp?id=100#pfc=%7B%22groupIds%22%3A%5B5%5D%2C%22lid%22%3A1%2C%22sc%22%3A%7B%22key%22%3A%22addedTime%22%2C%22desc%22%3Afalse%7D%7D&_jcp=3_5"
-          },
-          {
-            "name": "Chroma Lum 36 mm",
-            "type": "L",
-            "website": "https://www.chroma.com/products/parts/lum"
-          }
-        ],
-        "accessories": [
-          {
-            "name": "Askar 0.8x Full Frame Reducer / Flattener for 140APO Telescope",
-            "type": "FOCAL_MODIFIER_FIELD_CORRECTOR",
-            "website": null
-          }
-        ],
-        "software": [],
-        "guidingTelescopes": [],
-        "guidingCameras": []
-      },
-      "acquisitions": {
-        "totalSeconds": 136800,
-        "totalHours": 38,
-        "totalFrames": 456,
-        "nightCount": 3,
-        "nights": [
-          "2024-11-27",
-          "2024-11-28",
-          "2024-11-29"
-        ],
-        "firstNight": "2024-11-27",
-        "lastNight": "2024-11-29",
-        "byFilter": [
-          {
-            "filter": "Chroma Lum 36 mm",
-            "filterType": "L",
-            "frames": 256,
-            "seconds": 76800,
-            "hours": 21.33,
-            "subLengths": [
-              300
-            ]
-          },
-          {
-            "filter": "Antlia 3nm Narrowband H-alpha 36 mm",
-            "filterType": "H_ALPHA",
-            "frames": 68,
-            "seconds": 20400,
-            "hours": 5.67,
-            "subLengths": [
-              300
-            ]
-          },
-          {
-            "filter": "Antlia Blue 36 mm",
-            "filterType": "B",
-            "frames": 48,
-            "seconds": 14400,
-            "hours": 4,
-            "subLengths": [
-              300
-            ]
-          },
-          {
-            "filter": "Antlia Red 36 mm",
-            "filterType": "R",
-            "frames": 48,
-            "seconds": 14400,
-            "hours": 4,
-            "subLengths": [
-              300
-            ]
-          },
-          {
-            "filter": "Antlia Green 36 mm",
-            "filterType": "G",
-            "frames": 36,
-            "seconds": 10800,
-            "hours": 3,
-            "subLengths": [
-              300
-            ]
-          }
-        ]
-      },
-      "moon": {
-        "averageAge": 27.351639675206734,
-        "averageIllumination": 0.05640069071528262
-      },
-      "location": {
-        "name": "Al Salmy Desert",
-        "state": "Al Jahra Governorate",
-        "country": "KW",
-        "bortle": 4.5
-      }
-    },
-    {
       "hash": "6p3r82",
       "pk": 1033168,
       "title": "M82 - The Cigar Galaxy",
@@ -5402,7 +5611,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 833,
+        "views": 835,
         "likes": 223,
         "bookmarks": 17,
         "comments": 13
@@ -5851,7 +6060,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 982,
+        "views": 988,
         "likes": 186,
         "bookmarks": 11,
         "comments": 7
@@ -6287,7 +6496,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 548,
+        "views": 549,
         "likes": 140,
         "bookmarks": 2,
         "comments": 2
@@ -6673,7 +6882,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 821,
+        "views": 822,
         "likes": 237,
         "bookmarks": 12,
         "comments": 14
@@ -6845,178 +7054,6 @@
       }
     },
     {
-      "hash": "244jac",
-      "pk": 942032,
-      "title": "LBN 999 - Angel or warrior?",
-      "astrobinUrl": "https://app.astrobin.com/i/244jac",
-      "published": "2024-07-22T11:59:01.731913",
-      "uploaded": "2024-07-22T11:54:15.018778",
-      "descriptionHtml": "Image description:As elusive as the mythical creature of its native constellation, LBN 999 seems to elude many of the astrophotographers who frequent the winter skies. This reflection nebula, often referred to as the Angel Nebula, is rarely shown any love! Perhaps its proximity to infamous giants such as Orion, the Rosette, and the Seagull kept it in the shadows. To me, it resembles an armored knight, red-faced from the weight of the huge blue war hammer he rests upon his shoulders and the bleeding black sword on his hip. Along with those large blue shoulder plates, the weight seems crushing. To reveal him, I pointed my 9.25-inch SCT telescope at the heel of Monoceros and kept it there for a little more than 17 hours, split into three bone-chilling nights I spent camped at Al-Salmi Desert southwest of Kuwait. This is one of my most beloved images. The reflection of starlight, the dense and complex regions, and the dark structures all coalesce into a scene that is truly hard to believe exists in nature.<br><br>Living in a very small, light-polluted country, we rarely observe or capture broadband targets due to the challenge they present in the post-processing process. Modern-day techniques and scripts are slowly changing that, however, and so I am eternally grateful to those hard at work manufacturing the tools we use on a daily basis: Steffen Hirtle's Graxpert, Russell Croman's tools for noise reduction and deconvolution, Franklin Marek's various PixInsight scripts, and, of course, the multitude of developers and programmers who contributed to creating both the acquisition and the processing software we couldn't live without!",
-      "width": 3229,
-      "height": 4243,
-      "constellation": "Mon",
-      "subjectType": "DEEP_SKY",
-      "acquisitionType": "REGULAR",
-      "dataSource": "TRAVELLER",
-      "themes": [
-        "BROADBAND",
-        "HIGH_RESOLUTION_IMAGING",
-        "OSC",
-        "REFLECTION_NEBULAE"
-      ],
-      "owner": {
-        "name": "Ali Alobaidly",
-        "username": "AstraPharma",
-        "avatar": "https://cdn.astrobin.com/images/avatars/5/1/104325/resized/64/9854cc835a287a6b00f529bf981a00f7.png",
-        "url": "https://app.astrobin.com/u/AstraPharma",
-        "isSelf": true
-      },
-      "collaborators": [],
-      "stats": {
-        "views": 778,
-        "likes": 134,
-        "bookmarks": 4,
-        "comments": 3
-      },
-      "awards": {
-        "isIotd": false,
-        "iotdDate": null,
-        "isTopPick": false,
-        "isTopPickNomination": true
-      },
-      "features": [],
-      "sky": {
-        "ra": 92.01744582,
-        "dec": -6.38619743,
-        "pixscale": 0.478,
-        "orientation": -43.227,
-        "radius": 0.354,
-        "fovWidth": 0.42873944444444445,
-        "fovHeight": 0.5633761111111111,
-        "objectsInField": [
-          "NGC 2170"
-        ],
-        "footprint": [
-          [
-            91.9804831,
-            -6.03479023
-          ],
-          [
-            91.66709616,
-            -6.32778285
-          ],
-          [
-            92.0546499,
-            -6.73788864
-          ],
-          [
-            92.36842203,
-            -6.44452568
-          ]
-        ],
-        "footprintSource": "solved",
-        "annotationSvg": "https://cdn.astrobin.com/pixinsight-solutions-regular/973OW4E28AD32PBJYVIQUQZGTJD4DVC2.svg",
-        "skyPlot": "https://cdn.astrobin.com/images/skyplots/images/104325/2024/a6c557aa-24cb-4a39-b8d1-574aff9ce4ee.jpg"
-      },
-      "thumbnails": {
-        "small": "https://cdn.astrobin.com/thumbs/nKFtlOcyJFRr_130x130_PpPfAacG.png",
-        "card": "https://cdn.astrobin.com/thumbs/nKFtlOcyJFRr_460x320_Epmf3f_F.jpg",
-        "regular": "https://cdn.astrobin.com/thumbs/nKFtlOcyJFRr_620x0_esdlMP5Y.jpg",
-        "hd": "https://cdn.astrobin.com/thumbs/nKFtlOcyJFRr_1824x0_esdlMP5Y.jpg",
-        "qhd": "https://cdn.astrobin.com/thumbs/nKFtlOcyJFRr_2560x0_esdlMP5Y.jpg"
-      },
-      "equipment": {
-        "telescopes": [
-          {
-            "name": "Celestron EdgeHD 9.25\"",
-            "type": "CATADIOPTRIC_ACF_SCHMIDT_CASSEGRAIN",
-            "website": "https://www.celestron.com/products/edgehd-925-optical-tube-assembly-cge-dovetail"
-          }
-        ],
-        "cameras": [
-          {
-            "name": "ZWO ASI2600MC Pro",
-            "type": "DEDICATED_DEEP_SKY",
-            "website": "https://astronomy-imaging-camera.com/product/asi2600mc-pro-color"
-          },
-          {
-            "name": "ZWO ASI2600MM Pro",
-            "type": "DEDICATED_DEEP_SKY",
-            "website": "https://astronomy-imaging-camera.com/product/asi2600mm-pro-mono"
-          }
-        ],
-        "mounts": [
-          {
-            "name": "Sky-Watcher EQ8-R Pro",
-            "type": "GERMAN_EQUATORIAL",
-            "website": "https://inter-static.skywatcher.com/downloads/eq8r_v2.pdf"
-          }
-        ],
-        "filters": [
-          {
-            "name": "Chroma Lum 36 mm",
-            "type": "L",
-            "website": "https://www.chroma.com/products/parts/lum"
-          }
-        ],
-        "accessories": [
-          {
-            "name": "Celestron 0.7X Reducer EdgeHD925 (94245)",
-            "type": "FOCAL_MODIFIER_FIELD_CORRECTOR",
-            "website": null
-          }
-        ],
-        "software": [],
-        "guidingTelescopes": [],
-        "guidingCameras": []
-      },
-      "acquisitions": {
-        "totalSeconds": 62100,
-        "totalHours": 17.25,
-        "totalFrames": 207,
-        "nightCount": 3,
-        "nights": [
-          "2023-12-13",
-          "2023-12-14",
-          "2023-12-15"
-        ],
-        "firstNight": "2023-12-13",
-        "lastNight": "2023-12-15",
-        "byFilter": [
-          {
-            "filter": "Chroma Lum 36 mm",
-            "filterType": "L",
-            "frames": 121,
-            "seconds": 36300,
-            "hours": 10.08,
-            "subLengths": [
-              300
-            ]
-          },
-          {
-            "filter": "Unfiltered",
-            "filterType": null,
-            "frames": 86,
-            "seconds": 25800,
-            "hours": 7.17,
-            "subLengths": [
-              300
-            ]
-          }
-        ]
-      },
-      "moon": {
-        "averageAge": 1.6301567760621027,
-        "averageIllumination": 0.03807334370735057
-      },
-      "location": {
-        "name": "Al Salmy Desert",
-        "state": "Al Jahra Governorate",
-        "country": "KW",
-        "bortle": 4.5
-      }
-    },
-    {
       "hash": "de3hde",
       "pk": 936780,
       "title": "M8 - Nestled in a bed of Gold (4 Panel Mosaic)",
@@ -7045,7 +7082,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 2074,
+        "views": 2076,
         "likes": 164,
         "bookmarks": 2,
         "comments": 8
@@ -7222,7 +7259,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 517,
+        "views": 519,
         "likes": 138,
         "bookmarks": 11,
         "comments": 3
@@ -7434,7 +7471,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 1612,
+        "views": 1614,
         "likes": 203,
         "bookmarks": 17,
         "comments": 12
@@ -7687,7 +7724,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 658,
+        "views": 659,
         "likes": 130,
         "bookmarks": 10,
         "comments": 5
@@ -8013,7 +8050,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 679,
+        "views": 681,
         "likes": 175,
         "bookmarks": 2,
         "comments": 2
@@ -8206,7 +8243,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 669,
+        "views": 670,
         "likes": 190,
         "bookmarks": 8,
         "comments": 7
@@ -8428,7 +8465,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 714,
+        "views": 715,
         "likes": 166,
         "bookmarks": 4,
         "comments": 9
@@ -8652,7 +8689,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 894,
+        "views": 895,
         "likes": 207,
         "bookmarks": 13,
         "comments": 3
@@ -8998,7 +9035,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 1012,
+        "views": 1014,
         "likes": 216,
         "bookmarks": 11,
         "comments": 6
@@ -9169,7 +9206,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 602,
+        "views": 604,
         "likes": 172,
         "bookmarks": 4,
         "comments": 1
@@ -9498,7 +9535,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 443,
+        "views": 444,
         "likes": 81,
         "bookmarks": 1,
         "comments": 0
