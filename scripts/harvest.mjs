@@ -9,7 +9,7 @@ const USERNAME = 'AstraPharma';
 const API = 'https://app.astrobin.com/api/v2';
 
 const HASHES = [
-  't4gpyv', 'iiq329', 'vn6x1s', 'nl7jq7', 'ccrvvz', 'ipxy4b', 'llf5b4', 'n1kabk', 'k8i4z0',
+  'edeh6e', 't4gpyv', 'iiq329', 'vn6x1s', 'nl7jq7', 'ccrvvz', 'ipxy4b', 'llf5b4', 'n1kabk', 'k8i4z0',
   'xt2sxl', '43yjix', 'bimae5', 'jbqy1w', '1bbokr', 'b6xo1i', '9rkrm2', 'ji0kku', '6khp7e',
   'qmwee8', '2r7t0c', 'luspyq', '3em1tm', '27ch1a', '6p3r82', '85qrul', '914zv6', 'y00o5f',
   'h4oack', 'fxf9s5', '6kpy1d', 'de3hde', 'lydor6', 'w20wbw', 's3yz0f', 'n8wo8z', 'e13rgk',
@@ -236,12 +236,46 @@ function footprint(solution, width, height) {
   return { corners: derived, source: 'derived' };
 }
 
+const isSolved = (solution) =>
+  (num(solution?.advancedRa) ?? num(solution?.ra)) !== null;
+
+/**
+ * The version of an image that people see. AstroBin lets a photograph be
+ * revised after it is uploaded, and one version is marked final.
+ *
+ * The thumbnails follow the final version, but the size and the plate solve at
+ * the top of the record stay with the first upload. Mixing the two draws a
+ * photograph that was cropped again in the wrong frame on the sky, so all of it
+ * is taken from the final version here.
+ *
+ * A final version that was never solved can borrow the first solve while it is
+ * still the same size. Otherwise there is no telling where it sits, and it is
+ * left off the atlas.
+ */
+function finalVersion(image) {
+  const final = (image.revisions ?? []).find((r) => r.isFinal);
+  if (!final) return image;
+
+  let { solution } = final;
+  if (!isSolved(solution)) {
+    const sameSize = final.w === image.w && final.h === image.h;
+    solution = sameSize ? image.solution : null;
+  }
+  return {
+    w: final.w,
+    h: final.h,
+    constellation: final.constellation || image.constellation,
+    solution,
+  };
+}
+
 function slim(image) {
-  const s = image.solution ?? null;
+  const shown = finalVersion(image);
+  const s = shown.solution ?? null;
   const acquisitions = summariseAcquisitions(image.deepSkyAcquisitions);
   const location = image.locationObjects?.[0] ?? null;
   const pixscale = num(s?.advancedPixscale) ?? num(s?.pixscale);
-  const frame = footprint(s, image.w, image.h);
+  const frame = footprint(s, shown.w, shown.h);
 
   return {
     hash: image.hash,
@@ -251,9 +285,9 @@ function slim(image) {
     published: image.published,
     uploaded: image.uploaded,
     descriptionHtml: image.descriptionHtml ?? null,
-    width: image.w,
-    height: image.h,
-    constellation: image.constellation || CONSTELLATION_OVERRIDES[image.hash] || null,
+    width: shown.w,
+    height: shown.h,
+    constellation: shown.constellation || CONSTELLATION_OVERRIDES[image.hash] || null,
     subjectType: image.subjectType ?? null,
     acquisitionType: image.acquisitionType ?? null,
     dataSource: image.dataSource ?? null,
@@ -301,8 +335,8 @@ function slim(image) {
           pixscale,
           orientation: num(s.advancedOrientation) ?? num(s.orientation),
           radius: num(s.radius),
-          fovWidth: pixscale && image.w ? (image.w * pixscale) / 3600 : null,
-          fovHeight: pixscale && image.h ? (image.h * pixscale) / 3600 : null,
+          fovWidth: pixscale && shown.w ? (shown.w * pixscale) / 3600 : null,
+          fovHeight: pixscale && shown.h ? (shown.h * pixscale) / 3600 : null,
           objectsInField: s.objectsInField
             ? splitObjects(s.objectsInField)
             : [],

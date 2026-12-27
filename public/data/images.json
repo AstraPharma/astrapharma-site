@@ -1,17 +1,17 @@
 {
-  "generated": "2026-12-25T12:31:54.820Z",
+  "generated": "2026-12-27T03:31:17.987Z",
   "profile": {
     "username": "AstraPharma",
     "displayName": "Ali Alobaidly",
     "astrobinUrl": "https://app.astrobin.com/u/AstraPharma"
   },
   "totals": {
-    "images": 44,
-    "solved": 43,
-    "integrationHours": 827.1,
-    "frames": 10581,
-    "views": 37870,
-    "likes": 8841,
+    "images": 45,
+    "solved": 44,
+    "integrationHours": 844.3,
+    "frames": 10788,
+    "views": 37997,
+    "likes": 8899,
     "nights": 68,
     "constellations": [
       "CMa",
@@ -35,7 +35,7 @@
     ],
     "apod": 1,
     "iotd": 2,
-    "topPicks": 20,
+    "topPicks": 21,
     "topPickNominations": 20
   },
   "equipment": [
@@ -43,13 +43,13 @@
       "category": "cameras",
       "name": "ZWO ASI2600MM Pro",
       "type": "DEDICATED_DEEP_SKY",
-      "images": 35
+      "images": 36
     },
     {
       "category": "mounts",
       "name": "Sky-Watcher EQ8-R Pro",
       "type": "GERMAN_EQUATORIAL",
-      "images": 27
+      "images": 28
     },
     {
       "category": "filters",
@@ -70,6 +70,18 @@
       "images": 20
     },
     {
+      "category": "telescopes",
+      "name": "Celestron EdgeHD 9.25\"",
+      "type": "CATADIOPTRIC_ACF_SCHMIDT_CASSEGRAIN",
+      "images": 19
+    },
+    {
+      "category": "filters",
+      "name": "Chroma Lum 36 mm",
+      "type": "L",
+      "images": 19
+    },
+    {
       "category": "mounts",
       "name": "ZWO AM5",
       "type": "EQUATORIAL",
@@ -79,18 +91,6 @@
       "category": "telescopes",
       "name": "Askar 140APO",
       "type": "REFRACTOR_APOCHROMATIC",
-      "images": 18
-    },
-    {
-      "category": "telescopes",
-      "name": "Celestron EdgeHD 9.25\"",
-      "type": "CATADIOPTRIC_ACF_SCHMIDT_CASSEGRAIN",
-      "images": 18
-    },
-    {
-      "category": "filters",
-      "name": "Chroma Lum 36 mm",
-      "type": "L",
       "images": 18
     },
     {
@@ -115,7 +115,7 @@
       "category": "accessories",
       "name": "Celestron 0.7X Reducer EdgeHD925 (94245)",
       "type": "FOCAL_MODIFIER_FIELD_CORRECTOR",
-      "images": 13
+      "images": 14
     },
     {
       "category": "filters",
@@ -136,6 +136,12 @@
       "images": 10
     },
     {
+      "category": "cameras",
+      "name": "ZWO ASI2600MC Pro",
+      "type": "DEDICATED_DEEP_SKY",
+      "images": 9
+    },
+    {
       "category": "filters",
       "name": "Antlia 3nm Narrowband H-alpha 36 mm",
       "type": "H_ALPHA",
@@ -151,12 +157,6 @@
       "category": "filters",
       "name": "Chroma OIII 3nm Bandpass 36 mm",
       "type": "OIII",
-      "images": 8
-    },
-    {
-      "category": "cameras",
-      "name": "ZWO ASI2600MC Pro",
-      "type": "DEDICATED_DEEP_SKY",
       "images": 8
     },
     {
@@ -370,7 +370,7 @@
       "state": "Al Jahra Governorate",
       "country": "KW",
       "bortle": 4.5,
-      "images": 38
+      "images": 39
     },
     {
       "name": "Home",
@@ -381,6 +381,178 @@
     }
   ],
   "images": [
+    {
+      "hash": "edeh6e",
+      "pk": 1335281,
+      "title": "The Angel Nebula - NGC 2170 (LRGB)",
+      "astrobinUrl": "https://app.astrobin.com/i/edeh6e",
+      "published": "2026-12-27T00:05:06.122241",
+      "uploaded": "2026-12-24T07:17:23.901039",
+      "descriptionHtml": "<p>NGC 2170, commonly known as the Angel Nebula, is a rarely photographed reflection nebula in Monoceros, often overlooked in favour of neighbouring targets such as Orion, the Rosette and the Seagull. </p><p>I captured this image using my 9.25-inch SCT over three cold winter nights in Kuwait's Al-Salmi Desert, accumulating just over 17 hours of integration. It remains one of my personal favourites, particularly for its combination of reflected starlight, intricate dust structures and contrasting colours.</p>",
+      "width": 3046,
+      "height": 3655,
+      "constellation": "Mon",
+      "subjectType": "DEEP_SKY",
+      "acquisitionType": "REGULAR",
+      "dataSource": "TRAVELLER",
+      "themes": [
+        "BROADBAND",
+        "HIGH_RESOLUTION_IMAGING",
+        "OSC",
+        "REFLECTION_NEBULAE"
+      ],
+      "owner": {
+        "name": "Ali Alobaidly",
+        "username": "AstraPharma",
+        "avatar": "https://cdn.astrobin.com/images/avatars/5/1/104325/resized/64/9854cc835a287a6b00f529bf981a00f7.png",
+        "url": "https://app.astrobin.com/u/AstraPharma",
+        "isSelf": true
+      },
+      "collaborators": [],
+      "stats": {
+        "views": 58,
+        "likes": 43,
+        "bookmarks": 3,
+        "comments": 0
+      },
+      "awards": {
+        "isIotd": false,
+        "iotdDate": null,
+        "isTopPick": true,
+        "isTopPickNomination": false
+      },
+      "features": [],
+      "sky": {
+        "ra": 92.0332389,
+        "dec": -6.4032837,
+        "pixscale": 0.478,
+        "orientation": -43.229,
+        "radius": 0.316,
+        "fovWidth": 0.4044411111111111,
+        "fovHeight": 0.48530277777777775,
+        "objectsInField": [
+          "NGC 2170"
+        ],
+        "footprint": [
+          [
+            92.0142823,
+            -6.0882139
+          ],
+          [
+            91.7180568,
+            -6.3650522
+          ],
+          [
+            92.0522666,
+            -6.71852
+          ],
+          [
+            92.3487036,
+            -6.4413256
+          ]
+        ],
+        "footprintSource": "solved",
+        "annotationSvg": "https://cdn.astrobin.com/pixinsight-solutions-regular/7PZDR5J7P9QA7WKJFNXPEHA5J0HV8V04-c82aae62.svg",
+        "skyPlot": null
+      },
+      "thumbnails": {
+        "small": "https://cdn.astrobin.com/thumbs/a__qGj1ir9u4_130x130_Sl4q2iVT.png?v=1798200046",
+        "card": "https://cdn.astrobin.com/thumbs/a__qGj1ir9u4_460x320_eWWuXP3f.png?v=1798243539",
+        "regular": "https://cdn.astrobin.com/thumbs/a__qGj1ir9u4_620x0_1g3BC9VT.png?v=1798243539",
+        "hd": "https://cdn.astrobin.com/thumbs/a__qGj1ir9u4_1824x0__sPnTECk.png?v=1798243539",
+        "qhd": "https://cdn.astrobin.com/thumbs/a__qGj1ir9u4_2560x0_n1wMX-gx.png?v=1798243539"
+      },
+      "equipment": {
+        "telescopes": [
+          {
+            "name": "Celestron EdgeHD 9.25\"",
+            "type": "CATADIOPTRIC_ACF_SCHMIDT_CASSEGRAIN",
+            "website": "https://www.celestron.com/products/edgehd-925-optical-tube-assembly-cge-dovetail"
+          }
+        ],
+        "cameras": [
+          {
+            "name": "ZWO ASI2600MC Pro",
+            "type": "DEDICATED_DEEP_SKY",
+            "website": "https://astronomy-imaging-camera.com/product/asi2600mc-pro-color"
+          },
+          {
+            "name": "ZWO ASI2600MM Pro",
+            "type": "DEDICATED_DEEP_SKY",
+            "website": "https://astronomy-imaging-camera.com/product/asi2600mm-pro-mono"
+          }
+        ],
+        "mounts": [
+          {
+            "name": "Sky-Watcher EQ8-R Pro",
+            "type": "GERMAN_EQUATORIAL",
+            "website": "https://inter-static.skywatcher.com/downloads/eq8r_v2.pdf"
+          }
+        ],
+        "filters": [
+          {
+            "name": "Chroma Lum 36 mm",
+            "type": "L",
+            "website": "https://www.chroma.com/products/parts/lum"
+          }
+        ],
+        "accessories": [
+          {
+            "name": "Celestron 0.7X Reducer EdgeHD925 (94245)",
+            "type": "FOCAL_MODIFIER_FIELD_CORRECTOR",
+            "website": null
+          }
+        ],
+        "software": [],
+        "guidingTelescopes": [],
+        "guidingCameras": []
+      },
+      "acquisitions": {
+        "totalSeconds": 62100,
+        "totalHours": 17.25,
+        "totalFrames": 207,
+        "nightCount": 3,
+        "nights": [
+          "2023-12-13",
+          "2023-12-14",
+          "2023-12-15"
+        ],
+        "firstNight": "2023-12-13",
+        "lastNight": "2023-12-15",
+        "byFilter": [
+          {
+            "filter": "Chroma Lum 36 mm",
+            "filterType": "L",
+            "frames": 121,
+            "seconds": 36300,
+            "hours": 10.08,
+            "subLengths": [
+              300
+            ]
+          },
+          {
+            "filter": "Unfiltered",
+            "filterType": null,
+            "frames": 86,
+            "seconds": 25800,
+            "hours": 7.17,
+            "subLengths": [
+              300
+            ]
+          }
+        ]
+      },
+      "moon": {
+        "averageAge": 1.6301567760621027,
+        "averageIllumination": 0.03807334370735057
+      },
+      "location": {
+        "name": "Al Salmy Desert",
+        "state": "Al Jahra Governorate",
+        "country": "KW",
+        "bortle": 4.5
+      }
+    },
     {
       "hash": "t4gpyv",
       "pk": 1333764,
@@ -409,8 +581,8 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 196,
-        "likes": 120,
+        "views": 206,
+        "likes": 129,
         "bookmarks": 6,
         "comments": 1
       },
@@ -630,8 +802,8 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 207,
-        "likes": 117,
+        "views": 213,
+        "likes": 123,
         "bookmarks": 4,
         "comments": 2
       },
@@ -827,7 +999,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 2244,
+        "views": 2260,
         "likes": 607,
         "bookmarks": 79,
         "comments": 35
@@ -840,13 +1012,13 @@
       },
       "features": [],
       "sky": {
-        "ra": 97.8453433,
-        "dec": 10.18048966,
-        "pixscale": 0.987,
-        "orientation": 125.917,
-        "radius": 0.799,
-        "fovWidth": 1.2236058333333333,
-        "fovHeight": 1.0270283333333334,
+        "ra": 97.84534288,
+        "dec": 10.18047366,
+        "pixscale": 0.988,
+        "orientation": 125.916,
+        "radius": 0.8,
+        "fovWidth": 1.2248455555555555,
+        "fovHeight": 1.028068888888889,
         "objectsInField": [
           "IC 446",
           "NGC 2245",
@@ -855,25 +1027,25 @@
         ],
         "footprint": [
           [
-            97.90278983,
-            9.38515844
+            97.90278624,
+            9.38518011
           ],
           [
-            98.6316116,
-            10.37373893
+            98.6316263,
+            10.37373916
           ],
           [
-            97.78682369,
-            10.97692238
+            97.7868564,
+            10.97690502
           ],
           [
-            97.05865349,
-            9.98571077
+            97.05865907,
+            9.98573271
           ]
         ],
         "footprintSource": "solved",
-        "annotationSvg": "https://cdn.astrobin.com/pixinsight-solutions-regular/TPSJ5OPNHWKY86REAIWC0IDSDCH9LLQ7.svg",
-        "skyPlot": "https://cdn.astrobin.com/images/skyplots/images/104325/2026/4d22dc38-125b-401d-89ce-c423af9fb4f6.png"
+        "annotationSvg": "https://cdn.astrobin.com/pixinsight-solutions-regular/QHADSVOBIEUIPNFWV40QNEVWY85W06DZ.svg",
+        "skyPlot": "https://cdn.astrobin.com/images/skyplots/images/104325/2026/34d0fb61-fa2f-4dba-9016-6472c5d6d1d6.png"
       },
       "thumbnails": {
         "small": "https://cdn.astrobin.com/thumbs/k5jk1nBm6SZL_130x130_D3dUaH-p.png?v=1796034425",
@@ -1293,7 +1465,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 634,
+        "views": 637,
         "likes": 226,
         "bookmarks": 24,
         "comments": 16
@@ -1479,7 +1651,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 836,
+        "views": 840,
         "likes": 213,
         "bookmarks": 26,
         "comments": 19
@@ -1724,7 +1896,7 @@
         {
           "name": "Bakry Abdullah",
           "username": "Spastroof",
-          "avatar": "https://cdn.astrobin.com/images/avatars/8/e/100932/resized/64/c7f3ae5fe5ed385d1723abbed745f7a3.png",
+          "avatar": "https://cdn.astrobin.com/images/avatars/8/e/100932/resized/64/9f49ee3967cd914bc40417c9363aa60c.png",
           "url": "https://app.astrobin.com/u/Spastroof"
         },
         {
@@ -1735,7 +1907,7 @@
         }
       ],
       "stats": {
-        "views": 808,
+        "views": 809,
         "likes": 261,
         "bookmarks": 15,
         "comments": 13
@@ -2035,7 +2207,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 591,
+        "views": 592,
         "likes": 192,
         "bookmarks": 13,
         "comments": 9
@@ -2287,7 +2459,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 2042,
+        "views": 2052,
         "likes": 403,
         "bookmarks": 16,
         "comments": 21
@@ -2966,7 +3138,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 763,
+        "views": 765,
         "likes": 255,
         "bookmarks": 20,
         "comments": 17
@@ -3417,7 +3589,7 @@
         {
           "name": "Bakry Abdullah",
           "username": "Spastroof",
-          "avatar": "https://cdn.astrobin.com/images/avatars/8/e/100932/resized/64/c7f3ae5fe5ed385d1723abbed745f7a3.png",
+          "avatar": "https://cdn.astrobin.com/images/avatars/8/e/100932/resized/64/9f49ee3967cd914bc40417c9363aa60c.png",
           "url": "https://app.astrobin.com/u/Spastroof"
         },
         {
@@ -3428,7 +3600,7 @@
         }
       ],
       "stats": {
-        "views": 735,
+        "views": 737,
         "likes": 184,
         "bookmarks": 6,
         "comments": 2
@@ -4262,7 +4434,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 1186,
+        "views": 1188,
         "likes": 287,
         "bookmarks": 26,
         "comments": 20
@@ -4450,7 +4622,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 1859,
+        "views": 1860,
         "likes": 281,
         "bookmarks": 21,
         "comments": 24
@@ -5076,7 +5248,7 @@
       "owner": {
         "name": "Bakry Abdullah",
         "username": "Spastroof",
-        "avatar": "https://cdn.astrobin.com/images/avatars/8/e/100932/resized/64/c7f3ae5fe5ed385d1723abbed745f7a3.png",
+        "avatar": "https://cdn.astrobin.com/images/avatars/8/e/100932/resized/64/9f49ee3967cd914bc40417c9363aa60c.png",
         "url": "https://app.astrobin.com/u/Spastroof",
         "isSelf": false
       },
@@ -5362,7 +5534,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 2392,
+        "views": 2396,
         "likes": 307,
         "bookmarks": 53,
         "comments": 27
@@ -6060,7 +6232,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 988,
+        "views": 989,
         "likes": 186,
         "bookmarks": 11,
         "comments": 7
@@ -6712,7 +6884,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 1129,
+        "views": 1130,
         "likes": 149,
         "bookmarks": 9,
         "comments": 15
@@ -7082,7 +7254,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 2076,
+        "views": 2077,
         "likes": 164,
         "bookmarks": 2,
         "comments": 8
@@ -7471,7 +7643,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 1614,
+        "views": 1616,
         "likes": 203,
         "bookmarks": 17,
         "comments": 12
@@ -8050,7 +8222,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 681,
+        "views": 682,
         "likes": 175,
         "bookmarks": 2,
         "comments": 2
@@ -9035,7 +9207,7 @@
       },
       "collaborators": [],
       "stats": {
-        "views": 1014,
+        "views": 1015,
         "likes": 216,
         "bookmarks": 11,
         "comments": 6

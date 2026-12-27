@@ -111,6 +111,11 @@ new hash, so swap the old one in the list for the new one. If any image cannot
 be read after a few tries, the script says which and leaves the catalogue as it
 was, so a bad connection can never quietly drop a photograph from the site.
 
+A photograph that has been revised keeps its hash. The version marked final on
+AstroBin is the one the site uses, for the picture, its size and its place in the
+sky. If the new version was cropped differently it needs a plate solve of its
+own there: without one it still appears in the gallery, but not on the atlas.
+
 **Videos, bio and links.** These live in `data/channel.json` and are edited by
 hand. The video list and bio were taken from the channel; to refresh them, edit
 that file.
@@ -144,8 +149,8 @@ Two of those three are **owned by Ali's collaborators**, not by him:
 They appear in Ali's AstroBin gallery because collaborations show in the gallery
 of everyone involved, which is why the harvester picks them up. The credit block
 names the owner explicitly so the site never quietly presents someone else's
-image as Ali's. It appears only on images that have collaborators; the other 40
-show nothing.
+image as Ali's. It appears only on images that have collaborators; the rest show
+nothing.
 
 Note that the footer's copyright line covers the site as a whole. If the two
 images owned by others need different wording, that is a deliberate decision
